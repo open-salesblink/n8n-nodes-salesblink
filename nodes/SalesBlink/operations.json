@@ -118,14 +118,14 @@
 				"name": "starred",
 				"in": "query",
 				"required": false,
-				"description": "Return only starred lists. Any non-empty value, including `false`, turns this on.",
+				"description": "Whether to return only starred lists",
 				"type": "boolean"
 			},
 			{
 				"name": "archived",
 				"in": "query",
 				"required": false,
-				"description": "Return only archived lists. Any non-empty value, including `false`, turns this on. Without it, archived lists are left out.",
+				"description": "Whether to return only archived lists. Without it, archived lists are left out",
 				"type": "boolean"
 			},
 			{
@@ -176,21 +176,21 @@
 				"name": "verification",
 				"in": "body",
 				"required": false,
-				"description": "Enable email verification for leads in this list (can only be enabled, not disabled later)",
+				"description": "Whether to enable email verification for leads in this list (can only be enabled, not disabled later)",
 				"type": "boolean"
 			},
 			{
 				"name": "archive_invalid",
 				"in": "body",
 				"required": false,
-				"description": "Archive leads with invalid emails after verification",
+				"description": "Whether to archive leads with invalid emails after verification",
 				"type": "boolean"
 			},
 			{
 				"name": "archive_risky",
 				"in": "body",
 				"required": false,
-				"description": "Archive leads with risky emails after verification",
+				"description": "Whether to archive leads with risky emails after verification",
 				"type": "boolean"
 			},
 			{
@@ -271,49 +271,49 @@
 				"name": "starred",
 				"in": "body",
 				"required": false,
-				"description": "Star or unstar the list",
+				"description": "Whether to star the list",
 				"type": "boolean"
 			},
 			{
 				"name": "duplicate_removal",
 				"in": "body",
 				"required": false,
-				"description": "Remove duplicate leads from this list",
+				"description": "Whether to remove duplicate leads from this list",
 				"type": "boolean"
 			},
 			{
 				"name": "duplicate_removal_other_list",
 				"in": "body",
 				"required": false,
-				"description": "Remove leads that exist in other lists",
+				"description": "Whether to remove leads that exist in other lists",
 				"type": "boolean"
 			},
 			{
 				"name": "duplicate_removal_team_list",
 				"in": "body",
 				"required": false,
-				"description": "Remove leads that exist in team members' lists",
+				"description": "Whether to remove leads that exist in team members' lists",
 				"type": "boolean"
 			},
 			{
 				"name": "verification",
 				"in": "body",
 				"required": false,
-				"description": "Enable email verification (can only be turned ON, not OFF)",
+				"description": "Whether to enable email verification (can only be turned ON, not OFF)",
 				"type": "boolean"
 			},
 			{
 				"name": "archive_invalid",
 				"in": "body",
 				"required": false,
-				"description": "Archive leads with invalid emails (can only be turned ON, not OFF)",
+				"description": "Whether to archive leads with invalid emails (can only be turned ON, not OFF)",
 				"type": "boolean"
 			},
 			{
 				"name": "archive_risky",
 				"in": "body",
 				"required": false,
-				"description": "Archive leads with risky emails (can only be turned ON, not OFF)",
+				"description": "Whether to archive leads with risky emails (can only be turned ON, not OFF)",
 				"type": "boolean"
 			}
 		]
@@ -339,7 +339,7 @@
 				"name": "archived",
 				"in": "body",
 				"required": false,
-				"description": "true to archive, false to unarchive",
+				"description": "Whether to archive (on) or unarchive (off)",
 				"type": "boolean",
 				"default": true
 			},
@@ -347,7 +347,7 @@
 				"name": "force",
 				"in": "body",
 				"required": false,
-				"description": "Archive even if sequences use it (otherwise such a request is answered 409 IN_USE)",
+				"description": "Whether to archive even if sequences use it (otherwise such a request is answered 409 IN_USE)",
 				"type": "boolean",
 				"default": false
 			}
@@ -393,7 +393,7 @@
 				"name": "starred",
 				"in": "query",
 				"required": false,
-				"description": "Set to `true` to return only starred leads",
+				"description": "Whether to return only starred leads",
 				"type": "boolean"
 			},
 			{
@@ -504,14 +504,14 @@
 				"name": "starred",
 				"in": "query",
 				"required": false,
-				"description": "Set to `true` to return only starred templates. Leave it out for no filter: any non-empty value, including `false`, turns the filter on.",
+				"description": "Whether to return only starred templates",
 				"type": "boolean"
 			},
 			{
 				"name": "archived",
 				"in": "query",
 				"required": false,
-				"description": "Set to `true` to return only archived templates. Leave it out to get only active templates: any non-empty value, including `false`, returns the archived ones.",
+				"description": "Whether to return only archived templates",
 				"type": "boolean"
 			},
 			{
@@ -599,7 +599,7 @@
 				"name": "includeTests",
 				"in": "query",
 				"required": false,
-				"description": "Include template tests when true",
+				"description": "Whether to include template tests",
 				"type": "boolean"
 			}
 		]
@@ -653,7 +653,7 @@
 				"name": "starred",
 				"in": "body",
 				"required": false,
-				"description": "Star or unstar the template",
+				"description": "Whether to star the template",
 				"type": "boolean"
 			},
 			{
@@ -690,7 +690,7 @@
 				"name": "archived",
 				"in": "body",
 				"required": false,
-				"description": "true to archive, false to unarchive",
+				"description": "Whether to archive (on) or unarchive (off)",
 				"type": "boolean",
 				"default": true
 			},
@@ -698,7 +698,7 @@
 				"name": "force",
 				"in": "body",
 				"required": false,
-				"description": "Archive even if sequences use it (otherwise such a request is answered 409 IN_USE)",
+				"description": "Whether to archive even if sequences use it (otherwise such a request is answered 409 IN_USE)",
 				"type": "boolean",
 				"default": false
 			}
@@ -762,7 +762,7 @@
 				"name": "unread",
 				"in": "query",
 				"required": false,
-				"description": "Set to `true` or `1` to list only unread threads. Any other value is ignored, so `false` does not list read threads.",
+				"description": "Whether to list only unread threads",
 				"type": "boolean"
 			},
 			{
@@ -894,7 +894,7 @@
 				"name": "unread",
 				"in": "body",
 				"required": false,
-				"description": "Mark as read (false) or unread (true)",
+				"description": "Whether to mark as unread (on) or read (off)",
 				"type": "boolean"
 			},
 			{
@@ -918,7 +918,7 @@
 				"name": "approved",
 				"in": "body",
 				"required": false,
-				"description": "Approval of the conversation's replies. Set it to `true` to approve an AI reply that is waiting for approval. Only roles that can approve emails in the Outbox may do this.",
+				"description": "Whether to approve an AI reply that is waiting for approval. Only roles that can approve emails in the Outbox may do this.",
 				"type": "boolean"
 			}
 		]
@@ -1041,7 +1041,7 @@
 				"name": "sendAll",
 				"in": "query",
 				"required": false,
-				"description": "Include both archived and active sequences. Any value, including false, turns it on.",
+				"description": "Whether to include both archived and active sequences",
 				"type": "boolean"
 			},
 			{
@@ -1076,14 +1076,14 @@
 				"name": "starred",
 				"in": "query",
 				"required": false,
-				"description": "Return only starred sequences. Any value, including false, turns this filter on.",
+				"description": "Whether to return only starred sequences",
 				"type": "boolean"
 			},
 			{
 				"name": "archived",
 				"in": "query",
 				"required": false,
-				"description": "Return only archived sequences. Any value, including false, turns this filter on.",
+				"description": "Whether to return only archived sequences",
 				"type": "boolean"
 			},
 			{
@@ -1148,7 +1148,7 @@
 				"name": "starred",
 				"in": "body",
 				"required": false,
-				"description": "Ignored when creating. Star the sequence afterwards with PATCH /sequences/{id}.",
+				"description": "Whether to star the sequence. Ignored when creating: star it afterwards with Sequence → Update.",
 				"type": "boolean"
 			},
 			{
@@ -1181,7 +1181,7 @@
 				"name": "paused",
 				"in": "body",
 				"required": false,
-				"description": "Default true: the sequence is saved as a draft and sends nothing. Send false to launch it now or at scheduledAt.",
+				"description": "Whether to save the sequence as a draft that sends nothing (on by default). Turn it off to launch it now or at scheduledAt.",
 				"type": "boolean",
 				"default": true
 			},
@@ -1189,7 +1189,7 @@
 				"name": "delayEnabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable random delay between emails",
+				"description": "Whether to enable random delay between emails",
 				"type": "boolean",
 				"default": true
 			},
@@ -1213,7 +1213,7 @@
 				"name": "stopWhenReplyRecieved",
 				"in": "body",
 				"required": false,
-				"description": "Stop sequence when recipient replies",
+				"description": "Whether to stop sequence when recipient replies",
 				"type": "boolean",
 				"default": true
 			},
@@ -1221,7 +1221,7 @@
 				"name": "evergreen",
 				"in": "body",
 				"required": false,
-				"description": "Enable evergreen sequence (continuously running)",
+				"description": "Whether to enable evergreen sequence (continuously running)",
 				"type": "boolean",
 				"default": false
 			},
@@ -1237,7 +1237,7 @@
 				"name": "bouncePause",
 				"in": "body",
 				"required": false,
-				"description": "Set to true by SalesBlink when autoPause paused the sequence because of bounces",
+				"description": "Whether auto-pause paused the sequence because of bounces. SalesBlink sets this.",
 				"type": "boolean",
 				"default": false
 			},
@@ -1245,7 +1245,7 @@
 				"name": "autoPause",
 				"in": "body",
 				"required": false,
-				"description": "Enable auto-pause on high bounce rate",
+				"description": "Whether to enable auto-pause on high bounce rate",
 				"type": "boolean",
 				"default": true
 			},
@@ -1253,14 +1253,14 @@
 				"name": "autoTagReplies",
 				"in": "body",
 				"required": false,
-				"description": "Tag each reply's outcome with AI. Defaults to true when your plan includes AI reply tagging. Works only when checkEmailReply is on. On a plan without it, the setting is saved as false.",
+				"description": "Whether to tag each reply's outcome with AI. Defaults to true when your plan includes AI reply tagging. Works only when checkEmailReply is on. On a plan without it, the setting is saved as false",
 				"type": "boolean"
 			},
 			{
 				"name": "stopOnOutOfOffice",
 				"in": "body",
 				"required": false,
-				"description": "Stop the sequence for a lead when they send an out-of-office or other automatic reply. When false, the lead's next emails wait until the day after the return date in the reply.",
+				"description": "Whether to stop the sequence for a lead when they send an out-of-office or other automatic reply. When false, the lead's next emails wait until the day after the return date in the reply",
 				"type": "boolean",
 				"default": false
 			},
@@ -1283,7 +1283,7 @@
 				"name": "sendToOnlyVerifiedEmail",
 				"in": "body",
 				"required": false,
-				"description": "Only send to verified emails",
+				"description": "Whether to only send to verified emails",
 				"type": "boolean",
 				"default": false
 			},
@@ -1291,7 +1291,7 @@
 				"name": "validEmail",
 				"in": "body",
 				"required": false,
-				"description": "Send to contacts with valid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"description": "Whether to send to contacts with valid email status. Applies only when sendToOnlyVerifiedEmail is true",
 				"type": "boolean",
 				"default": true
 			},
@@ -1299,7 +1299,7 @@
 				"name": "riskyEmail",
 				"in": "body",
 				"required": false,
-				"description": "Send to contacts with risky email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"description": "Whether to send to contacts with risky email status. Applies only when sendToOnlyVerifiedEmail is true",
 				"type": "boolean",
 				"default": true
 			},
@@ -1307,7 +1307,7 @@
 				"name": "invalidEmail",
 				"in": "body",
 				"required": false,
-				"description": "Send to contacts with invalid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"description": "Whether to send to contacts with invalid email status. Applies only when sendToOnlyVerifiedEmail is true",
 				"type": "boolean",
 				"default": true
 			},
@@ -1315,7 +1315,7 @@
 				"name": "checkEmailOpen",
 				"in": "body",
 				"required": false,
-				"description": "Track opens with a tracking pixel",
+				"description": "Whether to track opens with a tracking pixel",
 				"type": "boolean",
 				"default": false
 			},
@@ -1323,7 +1323,7 @@
 				"name": "checkEmailClick",
 				"in": "body",
 				"required": false,
-				"description": "Track link clicks",
+				"description": "Whether to track link clicks",
 				"type": "boolean",
 				"default": false
 			},
@@ -1331,7 +1331,7 @@
 				"name": "checkEmailReply",
 				"in": "body",
 				"required": false,
-				"description": "Track replies. AI reply tagging (autoTagReplies) needs it.",
+				"description": "Whether to track replies. AI reply tagging (autoTagReplies) needs it",
 				"type": "boolean",
 				"default": true
 			},
@@ -1339,7 +1339,7 @@
 				"name": "checkEmailBeforeSending",
 				"in": "body",
 				"required": false,
-				"description": "Hold each email in the Outbox until it is approved. Defaults to true when you create a sequence through the API.",
+				"description": "Whether to hold each email in the Outbox until it is approved. Defaults to true when you create a sequence through the API",
 				"type": "boolean",
 				"default": true
 			},
@@ -1347,7 +1347,7 @@
 				"name": "plainText",
 				"in": "body",
 				"required": false,
-				"description": "Send as plain text email",
+				"description": "Whether to send as plain text email",
 				"type": "boolean",
 				"default": true
 			},
@@ -1355,7 +1355,7 @@
 				"name": "auto_reply",
 				"in": "body",
 				"required": false,
-				"description": "Answer replies with AI when the reply's tag is one picked in the workspace's AI reply settings. Needs auto-reply turned on there and stopWhenReplyRecieved set to false.",
+				"description": "Whether to answer replies with AI when the reply's tag is one picked in the workspace's AI reply settings. Needs auto-reply turned on there and stopWhenReplyRecieved set to false",
 				"type": "boolean",
 				"default": true
 			},
@@ -1363,7 +1363,7 @@
 				"name": "matchProvider",
 				"in": "body",
 				"required": false,
-				"description": "Send from a mailbox on the same email provider as the lead",
+				"description": "Whether to send from a mailbox on the same email provider as the lead",
 				"type": "boolean",
 				"default": true
 			},
@@ -1371,7 +1371,7 @@
 				"name": "skip_esg",
 				"in": "body",
 				"required": false,
-				"description": "Skip leads whose email security gateway is one selected in the workspace's ESG settings",
+				"description": "Whether to skip leads whose email security gateway is one selected in the workspace's ESG settings",
 				"type": "boolean",
 				"default": true
 			},
@@ -1443,14 +1443,14 @@
 				"name": "paused",
 				"in": "body",
 				"required": false,
-				"description": "Pause (true) or resume (false) the sequence. Resuming a draft launches it.",
+				"description": "Whether to pause (on) or resume (off) the sequence. Resuming a draft launches it.",
 				"type": "boolean"
 			},
 			{
 				"name": "starred",
 				"in": "body",
 				"required": false,
-				"description": "Star the sequence",
+				"description": "Whether to star the sequence",
 				"type": "boolean"
 			},
 			{
@@ -1503,14 +1503,14 @@
 				"name": "stopWhenReplyRecieved",
 				"in": "body",
 				"required": false,
-				"description": "Stop sequence when recipient replies",
+				"description": "Whether to stop sequence when recipient replies",
 				"type": "boolean"
 			},
 			{
 				"name": "evergreen",
 				"in": "body",
 				"required": false,
-				"description": "Enable evergreen sequence",
+				"description": "Whether to enable evergreen sequence",
 				"type": "boolean"
 			},
 			{
@@ -1524,28 +1524,28 @@
 				"name": "bouncePause",
 				"in": "body",
 				"required": false,
-				"description": "Set to true by SalesBlink when autoPause paused the sequence because of bounces",
+				"description": "Whether auto-pause paused the sequence because of bounces. SalesBlink sets this.",
 				"type": "boolean"
 			},
 			{
 				"name": "autoPause",
 				"in": "body",
 				"required": false,
-				"description": "Enable auto-pause on high bounce rate",
+				"description": "Whether to enable auto-pause on high bounce rate",
 				"type": "boolean"
 			},
 			{
 				"name": "autoTagReplies",
 				"in": "body",
 				"required": false,
-				"description": "Tag each reply's outcome with AI. Saved as false on a plan without AI reply tagging. Works only when checkEmailReply is on.",
+				"description": "Whether to tag each reply's outcome with AI. Saved as false on a plan without AI reply tagging. Works only when checkEmailReply is on",
 				"type": "boolean"
 			},
 			{
 				"name": "stopOnOutOfOffice",
 				"in": "body",
 				"required": false,
-				"description": "Stop the sequence for a lead when they send an out-of-office or other automatic reply. When false, the lead's next emails wait until the day after the return date in the reply.",
+				"description": "Whether to stop the sequence for a lead when they send an out-of-office or other automatic reply. When false, the lead's next emails wait until the day after the return date in the reply",
 				"type": "boolean"
 			},
 			{
@@ -1559,7 +1559,7 @@
 				"name": "delayEnabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable sending delay",
+				"description": "Whether to enable sending delay",
 				"type": "boolean"
 			},
 			{
@@ -1594,84 +1594,84 @@
 				"name": "sendToOnlyVerifiedEmail",
 				"in": "body",
 				"required": false,
-				"description": "Only send to verified emails",
+				"description": "Whether to only send to verified emails",
 				"type": "boolean"
 			},
 			{
 				"name": "validEmail",
 				"in": "body",
 				"required": false,
-				"description": "Send to contacts with valid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"description": "Whether to send to contacts with valid email status. Applies only when sendToOnlyVerifiedEmail is true",
 				"type": "boolean"
 			},
 			{
 				"name": "riskyEmail",
 				"in": "body",
 				"required": false,
-				"description": "Send to contacts with risky email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"description": "Whether to send to contacts with risky email status. Applies only when sendToOnlyVerifiedEmail is true",
 				"type": "boolean"
 			},
 			{
 				"name": "invalidEmail",
 				"in": "body",
 				"required": false,
-				"description": "Send to contacts with invalid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"description": "Whether to send to contacts with invalid email status. Applies only when sendToOnlyVerifiedEmail is true",
 				"type": "boolean"
 			},
 			{
 				"name": "checkEmailOpen",
 				"in": "body",
 				"required": false,
-				"description": "Track opens with a tracking pixel",
+				"description": "Whether to track opens with a tracking pixel",
 				"type": "boolean"
 			},
 			{
 				"name": "checkEmailClick",
 				"in": "body",
 				"required": false,
-				"description": "Track link clicks",
+				"description": "Whether to track link clicks",
 				"type": "boolean"
 			},
 			{
 				"name": "checkEmailReply",
 				"in": "body",
 				"required": false,
-				"description": "Track replies. AI reply tagging (autoTagReplies) needs it.",
+				"description": "Whether to track replies. AI reply tagging (autoTagReplies) needs it",
 				"type": "boolean"
 			},
 			{
 				"name": "checkEmailBeforeSending",
 				"in": "body",
 				"required": false,
-				"description": "Hold each email in the Outbox until it is approved",
+				"description": "Whether to hold each email in the Outbox until it is approved",
 				"type": "boolean"
 			},
 			{
 				"name": "plainText",
 				"in": "body",
 				"required": false,
-				"description": "Send as plain text email",
+				"description": "Whether to send as plain text email",
 				"type": "boolean"
 			},
 			{
 				"name": "auto_reply",
 				"in": "body",
 				"required": false,
-				"description": "Answer replies with AI when the reply's tag is one picked in the workspace's AI reply settings. Needs auto-reply turned on there and stopWhenReplyRecieved set to false.",
+				"description": "Whether to answer replies with AI when the reply's tag is one picked in the workspace's AI reply settings. Needs auto-reply turned on there and stopWhenReplyRecieved set to false",
 				"type": "boolean"
 			},
 			{
 				"name": "matchProvider",
 				"in": "body",
 				"required": false,
-				"description": "Match email provider when sending",
+				"description": "Whether to match email provider when sending",
 				"type": "boolean"
 			},
 			{
 				"name": "skip_esg",
 				"in": "body",
 				"required": false,
-				"description": "Skip leads whose email security gateway is one selected in the workspace's ESG settings",
+				"description": "Whether to skip leads whose email security gateway is one selected in the workspace's ESG settings",
 				"type": "boolean"
 			},
 			{
@@ -1774,7 +1774,7 @@
 				"name": "archived",
 				"in": "body",
 				"required": false,
-				"description": "true to archive, false to unarchive",
+				"description": "Whether to archive (on) or unarchive (off)",
 				"type": "boolean",
 				"default": true
 			}
@@ -1969,14 +1969,14 @@
 				"name": "starred",
 				"in": "query",
 				"required": false,
-				"description": "Accepted for compatibility, but currently not applied.",
+				"description": "Whether to apply this setting. Accepted for compatibility, but currently not applied.",
 				"type": "boolean"
 			},
 			{
 				"name": "archived",
 				"in": "query",
 				"required": false,
-				"description": "Accepted for compatibility, but currently not applied.",
+				"description": "Whether to apply this setting. Accepted for compatibility, but currently not applied.",
 				"type": "boolean"
 			}
 		],
@@ -2076,7 +2076,7 @@
 				"name": "fetchSentCount",
 				"in": "query",
 				"required": false,
-				"description": "Include `emailsSent`, the number of emails each mailbox sent today (UTC). Any non-empty value turns it on.",
+				"description": "Whether to include `emailsSent`, the number of emails each mailbox sent today (UTC)",
 				"type": "boolean"
 			}
 		],
@@ -2192,7 +2192,7 @@
 				"name": "warmup_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable email warmup (requires IMAP)",
+				"description": "Whether to enable email warmup (requires IMAP)",
 				"type": "boolean",
 				"default": false
 			},
@@ -2200,7 +2200,7 @@
 				"name": "auto_ramp_up_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable automatic warmup ramp-up",
+				"description": "Whether to enable automatic warmup ramp-up",
 				"type": "boolean",
 				"default": true
 			},
@@ -2247,7 +2247,7 @@
 				"name": "inbox_enable",
 				"in": "body",
 				"required": false,
-				"description": "Ignored: inbox monitoring is always on for a mailbox with IMAP and off for an SMTP-only one.",
+				"description": "Whether to monitor the inbox. Ignored: inbox monitoring is always on for a mailbox with IMAP and off for an SMTP-only one.",
 				"type": "boolean"
 			},
 			{
@@ -2269,7 +2269,7 @@
 				"name": "pause_cold_emails_when_health_low",
 				"in": "body",
 				"required": false,
-				"description": "Pause cold emails when mailbox health drops below the threshold",
+				"description": "Whether to pause cold emails when mailbox health drops below the threshold",
 				"type": "boolean",
 				"default": false
 			},
@@ -2285,7 +2285,7 @@
 				"name": "sequence_auto_ramp_up_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Ramp up the daily sequence sending limit. When off, the limit is `sequence_max_daily_frequency`.",
+				"description": "Whether to ramp up the daily sequence sending limit. When off, the limit is `sequence_max_daily_frequency`",
 				"type": "boolean",
 				"default": false
 			},
@@ -2379,7 +2379,7 @@
 				"name": "warmup_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable/disable warmup. On a new DFY mailbox, turning warmup on cancels the automatic start 48 hours after it first connects. Leaving it off does not: warmup still starts at the 48-hour mark.",
+				"description": "Whether to enable warmup. On a new DFY mailbox, turning warmup on cancels the automatic start 48 hours after it first connects. Leaving it off does not: warmup still starts at the 48-hour mark",
 				"type": "boolean"
 			},
 			{
@@ -2400,7 +2400,7 @@
 				"name": "auto_ramp_up_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable auto ramp-up. The daily limit starts at starting_warmup_frequency and grows by ramp_up_frequency each day up to max_daily_frequency.",
+				"description": "Whether to enable auto ramp-up. The daily limit starts at starting_warmup_frequency and grows by ramp_up_frequency each day up to max_daily_frequency",
 				"type": "boolean"
 			},
 			{
@@ -2428,7 +2428,7 @@
 				"name": "warmup_taper_disabled",
 				"in": "body",
 				"required": false,
-				"description": "\"Keep full warmup volume after ready\". When the warmup taper is on, a mailbox that is ready for outreach drops to about 10 warmup emails a day; true keeps it sending up to its daily warmup limit. `\"true\"` and `\"false\"` are accepted too.",
+				"description": "Whether to keep full warmup volume after ready. When the warmup taper is on, a mailbox that is ready for outreach drops to about 10 warmup emails a day; true keeps it sending up to its daily warmup limit",
 				"type": "boolean"
 			},
 			{
@@ -2471,7 +2471,7 @@
 				"name": "sequence_auto_ramp_up_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable sequence auto ramp-up",
+				"description": "Whether to enable sequence auto ramp-up",
 				"type": "boolean"
 			},
 			{
@@ -2499,7 +2499,7 @@
 				"name": "pause_cold_emails_when_health_low",
 				"in": "body",
 				"required": false,
-				"description": "Pause cold emails when health is low",
+				"description": "Whether to pause cold emails when health is low",
 				"type": "boolean"
 			},
 			{
@@ -2513,7 +2513,7 @@
 				"name": "inbox_enabled",
 				"in": "body",
 				"required": false,
-				"description": "Enable inbox monitoring",
+				"description": "Whether to enable inbox monitoring",
 				"type": "boolean"
 			},
 			{
@@ -2555,7 +2555,7 @@
 				"name": "use_custom_tracking_domain",
 				"in": "body",
 				"required": false,
-				"description": "Use custom tracking domain",
+				"description": "Whether to use custom tracking domain",
 				"type": "boolean"
 			},
 			{
@@ -2806,7 +2806,7 @@
 				"name": "remove_duplicates",
 				"in": "body",
 				"required": false,
-				"description": "Automatically remove duplicate emails from the list",
+				"description": "Whether to automatically remove duplicate emails from the list",
 				"type": "boolean"
 			},
 			{
@@ -2923,7 +2923,7 @@
 				"name": "starred",
 				"in": "body",
 				"required": false,
-				"description": "Mark/unmark the lead as starred. This is a contact setting, not a data field/column.",
+				"description": "Whether to star the lead. This is a contact setting, not a data field.",
 				"type": "boolean"
 			}
 		]
@@ -2975,7 +2975,7 @@
 				"name": "domain",
 				"in": "body",
 				"required": false,
-				"description": "Set to `true` to block the lead's whole business domain in this workspace instead of the one address. Free and disposable email domains cannot be blocked.",
+				"description": "Whether to block the lead's whole business domain in this workspace instead of the one address. Free and disposable email domains cannot be blocked",
 				"type": "boolean",
 				"default": false
 			}
@@ -3002,7 +3002,7 @@
 				"name": "archived",
 				"in": "body",
 				"required": false,
-				"description": "true to archive, false to unarchive",
+				"description": "Whether to archive (on) or unarchive (off)",
 				"type": "boolean",
 				"default": true
 			}
@@ -3514,7 +3514,7 @@
 				"name": "plainText",
 				"in": "body",
 				"required": false,
-				"description": "Send as plain text instead of HTML",
+				"description": "Whether to send as plain text instead of HTML",
 				"type": "boolean"
 			}
 		]

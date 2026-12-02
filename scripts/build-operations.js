@@ -109,6 +109,32 @@ const LABELS = {
 	"account.verifyAccount": ["Verify", "Verify account"],
 };
 
+// n8n UX guidelines: boolean descriptions start with "Whether". Sentences about how the raw API reads
+// a value are dropped: the node never sends a false filter.
+const BOOL_DESC = {
+	"true to archive, false to unarchive": "Whether to archive (on) or unarchive (off)",
+	"Mark as read (false) or unread (true)": "Whether to mark as unread (on) or read (off)",
+	"Pause (true) or resume (false) the sequence. Resuming a draft launches it.": "Whether to pause (on) or resume (off) the sequence. Resuming a draft launches it.",
+	"Include template tests when true": "Whether to include template tests",
+	"Approval of the conversation's replies. Set it to `true` to approve an AI reply that is waiting for approval. Only roles that can approve emails in the Outbox may do this.": "Whether to approve an AI reply that is waiting for approval. Only roles that can approve emails in the Outbox may do this.",
+	"Ignored when creating. Star the sequence afterwards with PATCH /sequences/{id}.": "Whether to star the sequence. Ignored when creating: star it afterwards with Sequence → Update.",
+	"Default true: the sequence is saved as a draft and sends nothing. Send false to launch it now or at scheduledAt.": "Whether to save the sequence as a draft that sends nothing (on by default). Turn it off to launch it now or at scheduledAt.",
+	"Set to true by SalesBlink when autoPause paused the sequence because of bounces": "Whether auto-pause paused the sequence because of bounces. SalesBlink sets this.",
+	"Accepted for compatibility, but currently not applied.": "Whether to apply this setting. Accepted for compatibility, but currently not applied.",
+	"Ignored: inbox monitoring is always on for a mailbox with IMAP and off for an SMTP-only one.": "Whether to monitor the inbox. Ignored: inbox monitoring is always on for a mailbox with IMAP and off for an SMTP-only one.",
+	"Mark/unmark the lead as starred. This is a contact setting, not a data field/column.": "Whether to star the lead. This is a contact setting, not a data field.",
+};
+const whether = (d) => {
+	if (!d) return d;
+	if (BOOL_DESC[d]) return BOOL_DESC[d];
+	if (/^whether/i.test(d)) return d;
+	d = d.split(/(?<=[.!?])\s+/).filter((x) => !/(any (non-empty |other )?value|leave it out|are accepted too)/i.test(x)).join(" ");
+	d = d.replace(/^"([^"]+)"\.\s*/, "$1. ").replace(/^set (it )?to `true`( or `1`)? to /i, "").replace(/^enable\/disable /i, "enable ").replace(/^(star|mark) or un\w+ /i, "$1 ");
+	const first = d.split(" ")[0];
+	if (!/^[A-Z]{2,}/.test(first)) d = d[0].toLowerCase() + d.slice(1);
+	return "Whether to " + d.replace(/\.$/, "");
+};
+
 const TAGS = {
 	Account: ['account', 'Account'],
 	Activity: ['activity', 'Activity'],
@@ -211,7 +237,7 @@ function build() {
 				const f = { name, in: where, required: !!required, description: description || schema.description || '' };
 				if (schema.enum) { f.type = 'options'; f.options = schema.enum.map(String); }
 				else if (schema.type === 'integer' || schema.type === 'number') f.type = 'number';
-				else if (schema.type === 'boolean') f.type = 'boolean';
+				else if (schema.type === 'boolean') { f.type = 'boolean'; f.description = whether(f.description); }
 				else if (schema.type === 'array' || schema.type === 'object') f.type = 'json';
 				else f.type = 'string';
 				if (schema.type === 'object') f.object = true;

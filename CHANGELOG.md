@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Yes/no options are described the way n8n recommends ("Whether to …"), without notes about how the raw API reads values.
+
 ## 0.2.0
 
 - Published under a new name, `n8n-nodes-salesblink` (previously `n8n-nodes-salesblink-io`). See "Moving from n8n-nodes-salesblink-io" in the README.
