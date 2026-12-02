@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-salesblink",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "SalesBlink community node for n8n: lists, leads, sequences, inbox, mailboxes and every other SalesBlink public API endpoint.",
 	"keywords": [
 		"n8n-community-node-package",

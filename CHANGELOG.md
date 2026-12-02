@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Current SalesBlink logo for the node icon (light and dark).
+
 ## 0.2.1
 
 - Yes/no options are described the way n8n recommends ("Whether to …"), without notes about how the raw API reads values.
