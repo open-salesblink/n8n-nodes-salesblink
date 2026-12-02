@@ -1,0 +1,63 @@
+{
+	"name": "n8n-nodes-salesblink",
+	"version": "0.2.0",
+	"description": "SalesBlink community node for n8n: lists, leads, sequences, inbox, mailboxes and every other SalesBlink public API endpoint.",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"salesblink",
+		"cold email",
+		"sales outreach",
+		"email automation"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/open-salesblink/n8n-nodes-salesblink#readme",
+	"bugs": {
+		"url": "https://github.com/open-salesblink/n8n-nodes-salesblink/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/open-salesblink/n8n-nodes-salesblink.git"
+	},
+	"author": {
+		"name": "Team SalesBlink",
+		"email": "chat@salesblink.io"
+	},
+	"engines": {
+		"node": ">=20.15"
+	},
+	"scripts": {
+		"build": "npm run ops:check && n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"ops": "node scripts/build-operations.js",
+		"ops:check": "node scripts/build-operations.js --check",
+		"release": "n8n-node release",
+		"prepublishOnly": "npm run ops:check && n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/SalesblinkApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/SalesBlink/SalesBlink.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "20.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

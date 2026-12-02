@@ -1,0 +1,4279 @@
+[
+	{
+		"resource": "auth",
+		"resourceName": "Auth",
+		"operation": "signup",
+		"name": "Create Account",
+		"action": "Create account",
+		"description": "Creates a SalesBlink account on a trial, with its first workspace, and returns an API key with full access.",
+		"method": "POST",
+		"path": "/signup",
+		"fields": [
+			{
+				"name": "email",
+				"in": "body",
+				"required": true,
+				"description": "Work email address",
+				"type": "string"
+			},
+			{
+				"name": "password",
+				"in": "body",
+				"required": true,
+				"description": "8 to 48 characters, with at least one upper case and one lower case letter",
+				"type": "string"
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Your name. Trimmed; can't be blank.",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "auth",
+		"resourceName": "Auth",
+		"operation": "getSignupLink",
+		"name": "Get Signup Login Link",
+		"action": "Get signup login link",
+		"description": "Returns the public sign-up page URL (`/signup`).",
+		"method": "GET",
+		"path": "/signup-link",
+		"fields": []
+	},
+	{
+		"resource": "billing",
+		"resourceName": "Billing",
+		"operation": "getAddCardLoginLink",
+		"name": "Get Add Card Login Link",
+		"action": "Get add card login link",
+		"description": "Returns a sign-in link to the card tab of the Billing page, where the user adds a payment card.",
+		"method": "GET",
+		"path": "/billing/add-card-link",
+		"fields": []
+	},
+	{
+		"resource": "billing",
+		"resourceName": "Billing",
+		"operation": "getRemoveCardLoginLink",
+		"name": "Get Remove Card Login Link",
+		"action": "Get remove card login link",
+		"description": "Returns a sign-in link to the card tab of the Billing page, where the user removes a payment card.",
+		"method": "GET",
+		"path": "/billing/remove-card-link",
+		"fields": []
+	},
+	{
+		"resource": "list",
+		"resourceName": "List",
+		"operation": "getAllLists",
+		"name": "Get Many",
+		"action": "Get many lists",
+		"description": "Retrieve all lead lists in your workspace.",
+		"method": "GET",
+		"path": "/lists",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Search query to filter lists by name (case-insensitive)",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "query",
+				"required": false,
+				"description": "Filter by folder ID",
+				"type": "string"
+			},
+			{
+				"name": "integration",
+				"in": "query",
+				"required": false,
+				"description": "Not a filter. Send any value to also include your workspace's connected integrations as extra entries in `data` (`id` is the integration type, `name` ends in \"(Integration)\").",
+				"type": "string"
+			},
+			{
+				"name": "sortBy",
+				"in": "query",
+				"required": false,
+				"description": "Sort field: `name`, `last_modified` or `contacts_count`. Without one of these, lists come back by `last_modified`, newest first.",
+				"type": "string"
+			},
+			{
+				"name": "sortType",
+				"in": "query",
+				"required": false,
+				"description": "Sort direction, used with `sortBy`. Send `DESC` in capitals for descending. Any other value, including lower-case `desc`, sorts ascending.",
+				"type": "options",
+				"options": [
+					"ASC",
+					"DESC"
+				]
+			},
+			{
+				"name": "starred",
+				"in": "query",
+				"required": false,
+				"description": "Return only starred lists. Any non-empty value, including `false`, turns this on.",
+				"type": "boolean"
+			},
+			{
+				"name": "archived",
+				"in": "query",
+				"required": false,
+				"description": "Return only archived lists. Any non-empty value, including `false`, turns this on. Without it, archived lists are left out.",
+				"type": "boolean"
+			},
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner user ID (admin/owner only)",
+				"type": "string"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"skipIsPage": true,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "list",
+		"resourceName": "List",
+		"operation": "createList",
+		"name": "Create",
+		"action": "Create list",
+		"description": "Create a new lead list to organize leads.",
+		"method": "POST",
+		"path": "/lists",
+		"fields": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Name of the list (required)",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "Optional general folder ID to organize the list. Must be a folder created without a type (not an `email-sender` folder, which holds mailboxes).",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Whether to star the list",
+				"type": "boolean"
+			},
+			{
+				"name": "verification",
+				"in": "body",
+				"required": false,
+				"description": "Enable email verification for leads in this list (can only be enabled, not disabled later)",
+				"type": "boolean"
+			},
+			{
+				"name": "archive_invalid",
+				"in": "body",
+				"required": false,
+				"description": "Archive leads with invalid emails after verification",
+				"type": "boolean"
+			},
+			{
+				"name": "archive_risky",
+				"in": "body",
+				"required": false,
+				"description": "Archive leads with risky emails after verification",
+				"type": "boolean"
+			},
+			{
+				"name": "source",
+				"in": "body",
+				"required": false,
+				"description": "Optional. Where the leads for this list come from. Stored only when sent together with a valid `source_reference`.",
+				"type": "options",
+				"options": [
+					"csv_upload",
+					"crm_import",
+					"lead_database",
+					"form_signup",
+					"existing_customer",
+					"event_attendee"
+				]
+			},
+			{
+				"name": "source_reference",
+				"in": "body",
+				"required": false,
+				"description": "Optional. Names the file, CRM, lead database export, form or event the leads come from.",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "list",
+		"resourceName": "List",
+		"operation": "getList",
+		"name": "Get",
+		"action": "Get list",
+		"description": "Retrieve detailed information about a specific lead list.",
+		"method": "GET",
+		"path": "/lists/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the list",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "list",
+		"resourceName": "List",
+		"operation": "updateList",
+		"name": "Update",
+		"action": "Update list",
+		"description": "Update list properties.",
+		"method": "PATCH",
+		"path": "/lists/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the list",
+				"type": "string"
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": false,
+				"description": "New name for the list",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "General folder ID to move the list into. Must be a folder created without a type (not an `email-sender` folder, which holds mailboxes).",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Star or unstar the list",
+				"type": "boolean"
+			},
+			{
+				"name": "duplicate_removal",
+				"in": "body",
+				"required": false,
+				"description": "Remove duplicate leads from this list",
+				"type": "boolean"
+			},
+			{
+				"name": "duplicate_removal_other_list",
+				"in": "body",
+				"required": false,
+				"description": "Remove leads that exist in other lists",
+				"type": "boolean"
+			},
+			{
+				"name": "duplicate_removal_team_list",
+				"in": "body",
+				"required": false,
+				"description": "Remove leads that exist in team members' lists",
+				"type": "boolean"
+			},
+			{
+				"name": "verification",
+				"in": "body",
+				"required": false,
+				"description": "Enable email verification (can only be turned ON, not OFF)",
+				"type": "boolean"
+			},
+			{
+				"name": "archive_invalid",
+				"in": "body",
+				"required": false,
+				"description": "Archive leads with invalid emails (can only be turned ON, not OFF)",
+				"type": "boolean"
+			},
+			{
+				"name": "archive_risky",
+				"in": "body",
+				"required": false,
+				"description": "Archive leads with risky emails (can only be turned ON, not OFF)",
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"resource": "list",
+		"resourceName": "List",
+		"operation": "archiveList",
+		"name": "Archive or Unarchive",
+		"action": "Archive or unarchive list",
+		"description": "Archive or unarchive a list.",
+		"method": "PUT",
+		"path": "/lists/{id}/archive",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the list",
+				"type": "string"
+			},
+			{
+				"name": "archived",
+				"in": "body",
+				"required": false,
+				"description": "true to archive, false to unarchive",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "force",
+				"in": "body",
+				"required": false,
+				"description": "Archive even if sequences use it (otherwise such a request is answered 409 IN_USE)",
+				"type": "boolean",
+				"default": false
+			}
+		]
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "getLeads",
+		"name": "Get Many in List",
+		"action": "Get many leads in list",
+		"description": "Retrieve the leads (contacts) in a specific list with pagination.",
+		"method": "GET",
+		"path": "/lists/{id}/leads",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the list",
+				"type": "string"
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Return leads whose email contains this text (case-insensitive). Names are not searched.",
+				"type": "string"
+			},
+			{
+				"name": "archived",
+				"in": "query",
+				"required": false,
+				"description": "`true` returns only archived leads and `all` returns archived and active leads. `false`, or leaving it out, returns only active leads.",
+				"type": "options",
+				"options": [
+					"true",
+					"false",
+					"all"
+				]
+			},
+			{
+				"name": "starred",
+				"in": "query",
+				"required": false,
+				"description": "Set to `true` to return only starred leads",
+				"type": "boolean"
+			},
+			{
+				"name": "sort",
+				"in": "query",
+				"required": false,
+				"description": "Accepted but has no effect: leads come back oldest first either way",
+				"type": "options",
+				"options": [
+					"asc",
+					"desc"
+				]
+			},
+			{
+				"name": "sequence",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "status",
+				"in": "query",
+				"required": false,
+				"description": "Filter by lead status. Works with or without `sequence`; without it, the status matches across all sequences (e.g. replied = replied in any sequence). `not_contacted` matches leads with no activity in any sequence. Omit or use `all` to return the full list.",
+				"type": "options",
+				"options": [
+					"not_contacted",
+					"contacted",
+					"opened",
+					"clicked",
+					"replied",
+					"bounced",
+					"unsubscribed"
+				]
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"itemsPath": "data.contacts"
+	},
+	{
+		"resource": "template",
+		"resourceName": "Template",
+		"operation": "getAllTemplates",
+		"name": "Get Many",
+		"action": "Get many templates",
+		"description": "Retrieve email templates in your workspace, newest first.",
+		"method": "GET",
+		"path": "/templates",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Search query to filter templates by name",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "query",
+				"required": false,
+				"description": "Filter by folder ID",
+				"type": "string"
+			},
+			{
+				"name": "type",
+				"in": "query",
+				"required": false,
+				"description": "Filter by template type",
+				"type": "string"
+			},
+			{
+				"name": "taskType",
+				"in": "query",
+				"required": false,
+				"description": "Filter by task type",
+				"type": "string"
+			},
+			{
+				"name": "sortBy",
+				"in": "query",
+				"required": false,
+				"description": "Sort field. Without a valid value, templates are sorted by `date_created`, newest first.",
+				"type": "options",
+				"options": [
+					"name",
+					"date_created",
+					"last_updated",
+					"opens",
+					"clicks",
+					"replies",
+					"completed"
+				]
+			},
+			{
+				"name": "sortType",
+				"in": "query",
+				"required": false,
+				"description": "Sort direction, used with `sortBy`. Only `DESC` in uppercase sorts descending. Any other value, including `desc`, sorts ascending.",
+				"type": "options",
+				"options": [
+					"ASC",
+					"DESC"
+				]
+			},
+			{
+				"name": "starred",
+				"in": "query",
+				"required": false,
+				"description": "Set to `true` to return only starred templates. Leave it out for no filter: any non-empty value, including `false`, turns the filter on.",
+				"type": "boolean"
+			},
+			{
+				"name": "archived",
+				"in": "query",
+				"required": false,
+				"description": "Set to `true` to return only archived templates. Leave it out to get only active templates: any non-empty value, including `false`, returns the archived ones.",
+				"type": "boolean"
+			},
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner ID (admin/owner only)",
+				"type": "string"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"skipIsPage": true,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "template",
+		"resourceName": "Template",
+		"operation": "createTemplate",
+		"name": "Create",
+		"action": "Create template",
+		"description": "Create a new email template for use in sequences.",
+		"method": "POST",
+		"path": "/templates",
+		"fields": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Name of the template",
+				"type": "string"
+			},
+			{
+				"name": "subject_line",
+				"in": "body",
+				"required": true,
+				"description": "Email subject line",
+				"type": "string"
+			},
+			{
+				"name": "content",
+				"in": "body",
+				"required": true,
+				"description": "HTML content of the email. Use {{variable}} syntax for personalization",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "Optional general folder ID to organize the template. Must be a folder created without a type (not an `email-sender` folder, which holds mailboxes).",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Whether to star the template",
+				"type": "boolean"
+			}
+		],
+		"upload": {
+			"field": "attachment",
+			"required": false
+		}
+	},
+	{
+		"resource": "template",
+		"resourceName": "Template",
+		"operation": "getTemplate",
+		"name": "Get",
+		"action": "Get template",
+		"description": "Retrieve complete details of a specific email template including cold email score.",
+		"method": "GET",
+		"path": "/templates/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the template",
+				"type": "string"
+			},
+			{
+				"name": "includeTests",
+				"in": "query",
+				"required": false,
+				"description": "Include template tests when true",
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"resource": "template",
+		"resourceName": "Template",
+		"operation": "updateTemplate",
+		"name": "Update",
+		"action": "Update template",
+		"description": "Update an existing email template.",
+		"method": "PATCH",
+		"path": "/templates/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the template",
+				"type": "string"
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": false,
+				"description": "New name for the template",
+				"type": "string"
+			},
+			{
+				"name": "subject_line",
+				"in": "body",
+				"required": false,
+				"description": "New subject line",
+				"type": "string"
+			},
+			{
+				"name": "content",
+				"in": "body",
+				"required": false,
+				"description": "New HTML content",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "General folder ID to move the template into. Pass an empty string to remove the template from its folder. Must be a folder created without a type (not an `email-sender` folder, which holds mailboxes).",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Star or unstar the template",
+				"type": "boolean"
+			},
+			{
+				"name": "remove_attachments",
+				"in": "body",
+				"required": false,
+				"description": "JSON-encoded array of existing attachment names to remove (the `name` values in the template's `attachments`), e.g. '[\"attachment1.jpg\",\"attachment2.pdf\"]'",
+				"type": "string"
+			}
+		],
+		"upload": {
+			"field": "attachment",
+			"required": false
+		}
+	},
+	{
+		"resource": "template",
+		"resourceName": "Template",
+		"operation": "archiveTemplate",
+		"name": "Archive or Unarchive",
+		"action": "Archive or unarchive template",
+		"description": "Archive or unarchive an email template.",
+		"method": "PUT",
+		"path": "/templates/{id}/archive",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the template",
+				"type": "string"
+			},
+			{
+				"name": "archived",
+				"in": "body",
+				"required": false,
+				"description": "true to archive, false to unarchive",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "force",
+				"in": "body",
+				"required": false,
+				"description": "Archive even if sequences use it (otherwise such a request is answered 409 IN_USE)",
+				"type": "boolean",
+				"default": false
+			}
+		]
+	},
+	{
+		"resource": "inbox",
+		"resourceName": "Inbox",
+		"operation": "getInboxThreads",
+		"name": "Get Threads",
+		"action": "Get inbox threads",
+		"description": "Retrieve email threads from your unified inbox, newest first.",
+		"method": "GET",
+		"path": "/inbox",
+		"fields": [
+			{
+				"name": "type",
+				"in": "query",
+				"required": false,
+				"description": "Type of threads to retrieve. Omit for replies (the default). Any other value also returns replies.",
+				"type": "options",
+				"options": [
+					"draft",
+					"scheduled",
+					"sent",
+					"archived"
+				]
+			},
+			{
+				"name": "sequence",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence id",
+				"type": "string"
+			},
+			{
+				"name": "outcome",
+				"in": "query",
+				"required": false,
+				"description": "Only threads whose current outcome is this tag. A thread's outcome is its newest tag, set with `PATCH /inbox/{messageId}`.",
+				"type": "options",
+				"options": [
+					"interested",
+					"not-interested",
+					"meeting-request",
+					"out-of-office",
+					"automatic-response",
+					"do-not-contact",
+					"wrong-person",
+					"closed"
+				]
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Search query for thread content (subject, body, or email address). At most 200 characters",
+				"type": "string"
+			},
+			{
+				"name": "unread",
+				"in": "query",
+				"required": false,
+				"description": "Set to `true` or `1` to list only unread threads. Any other value is ignored, so `false` does not list read threads.",
+				"type": "boolean"
+			},
+			{
+				"name": "date",
+				"in": "query",
+				"required": false,
+				"description": "Date range as `startTimestamp-endTimestamp` (Unix ms)",
+				"type": "string"
+			},
+			{
+				"name": "sender",
+				"in": "query",
+				"required": false,
+				"description": "Filter by mailbox ID",
+				"type": "string"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"itemsPath": "data.result"
+	},
+	{
+		"resource": "inbox",
+		"resourceName": "Inbox",
+		"operation": "getThreadMessages",
+		"name": "Get Thread Messages",
+		"action": "Get inbox thread messages",
+		"description": "Retrieve all messages in a conversation, oldest first: the sequence's sent steps (follow-ups included), the lead's replies, and the replies and forwards you sent.",
+		"method": "GET",
+		"path": "/inbox/{messageId}/thread",
+		"fields": [
+			{
+				"name": "messageId",
+				"in": "path",
+				"required": true,
+				"description": "The `messageId` of the conversation, as returned by `GET /inbox`. A follow-up's own message ID also works and resolves to its conversation.",
+				"type": "string"
+			}
+		],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "inbox",
+		"resourceName": "Inbox",
+		"operation": "sendReply",
+		"name": "Send Reply",
+		"action": "Send reply from inbox",
+		"description": "Send a reply to a lead's email.",
+		"method": "POST",
+		"path": "/inbox/{messageId}/reply",
+		"fields": [
+			{
+				"name": "messageId",
+				"in": "path",
+				"required": true,
+				"description": "The `messageId` of the conversation, as returned by `GET /inbox`. A follow-up's own message ID also works and resolves to its conversation.",
+				"type": "string"
+			},
+			{
+				"name": "content",
+				"in": "body",
+				"required": true,
+				"description": "HTML content of the reply",
+				"type": "string"
+			},
+			{
+				"name": "cc",
+				"in": "body",
+				"required": false,
+				"description": "Optional CC email address. Separate several addresses with commas",
+				"type": "string"
+			},
+			{
+				"name": "bcc",
+				"in": "body",
+				"required": false,
+				"description": "Optional BCC email address. Separate several addresses with commas",
+				"type": "string"
+			},
+			{
+				"name": "scheduled_time",
+				"in": "body",
+				"required": false,
+				"description": "Unix timestamp in ms to schedule the reply. If omitted or in the past, the reply is sent after a short delay.",
+				"type": "number"
+			},
+			{
+				"name": "tzMode",
+				"in": "body",
+				"required": false,
+				"description": "Timezone mode. 'sequence' uses the sequence timezone, 'custom' uses selectedTimezone.",
+				"type": "options",
+				"options": [
+					"sequence",
+					"custom"
+				]
+			},
+			{
+				"name": "selectedTimezone",
+				"in": "body",
+				"required": false,
+				"description": "IANA timezone to use when tzMode is 'custom'.",
+				"type": "string"
+			}
+		],
+		"upload": {
+			"field": "attachment",
+			"required": false
+		}
+	},
+	{
+		"resource": "inbox",
+		"resourceName": "Inbox",
+		"operation": "updateMailState",
+		"name": "Update Mail State",
+		"action": "Update inbox mail state",
+		"description": "Update the state of a conversation.",
+		"method": "PATCH",
+		"path": "/inbox/{messageId}",
+		"fields": [
+			{
+				"name": "messageId",
+				"in": "path",
+				"required": true,
+				"description": "The `messageId` of the conversation, as returned by `GET /inbox`. A follow-up's own message ID also works and resolves to its conversation.",
+				"type": "string"
+			},
+			{
+				"name": "unread",
+				"in": "body",
+				"required": false,
+				"description": "Mark as read (false) or unread (true)",
+				"type": "boolean"
+			},
+			{
+				"name": "outcome",
+				"in": "body",
+				"required": false,
+				"description": "Set the conversation outcome. `interested` and `meeting-request` count as positive replies in sequence stats.",
+				"type": "options",
+				"options": [
+					"interested",
+					"not-interested",
+					"meeting-request",
+					"out-of-office",
+					"automatic-response",
+					"do-not-contact",
+					"wrong-person",
+					"closed"
+				]
+			},
+			{
+				"name": "approved",
+				"in": "body",
+				"required": false,
+				"description": "Approval of the conversation's replies. Set it to `true` to approve an AI reply that is waiting for approval. Only roles that can approve emails in the Outbox may do this.",
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"resource": "inbox",
+		"resourceName": "Inbox",
+		"operation": "forwardInboxMessage",
+		"name": "Forward Message",
+		"action": "Forward inbox message",
+		"description": "Forward an email to another recipient.",
+		"method": "POST",
+		"path": "/inbox/{messageId}/forward",
+		"fields": [
+			{
+				"name": "messageId",
+				"in": "path",
+				"required": true,
+				"description": "The `messageId` of the conversation, as returned by `GET /inbox`. A follow-up's own message ID also works and resolves to its conversation.",
+				"type": "string"
+			},
+			{
+				"name": "email",
+				"in": "body",
+				"required": false,
+				"description": "Recipient email address (defaults to the original contact if omitted)",
+				"type": "string"
+			},
+			{
+				"name": "content",
+				"in": "body",
+				"required": false,
+				"description": "HTML body of the forwarded email. Replaces the original body when given. Defaults to the original email body.",
+				"type": "string"
+			},
+			{
+				"name": "cc",
+				"in": "body",
+				"required": false,
+				"description": "Optional CC email address. Separate several addresses with commas",
+				"type": "string"
+			},
+			{
+				"name": "bcc",
+				"in": "body",
+				"required": false,
+				"description": "Optional BCC email address. Separate several addresses with commas",
+				"type": "string"
+			},
+			{
+				"name": "scheduled_time",
+				"in": "body",
+				"required": false,
+				"description": "Unix timestamp in ms to schedule the forward. If omitted or in the past, the forward is sent after a short delay.",
+				"type": "number"
+			},
+			{
+				"name": "tzMode",
+				"in": "body",
+				"required": false,
+				"description": "Timezone mode. 'sequence' uses the sequence timezone, 'custom' uses selectedTimezone.",
+				"type": "options",
+				"options": [
+					"sequence",
+					"custom"
+				]
+			},
+			{
+				"name": "selectedTimezone",
+				"in": "body",
+				"required": false,
+				"description": "IANA timezone to use when tzMode is 'custom'.",
+				"type": "string"
+			}
+		],
+		"upload": {
+			"field": "attachment",
+			"required": false
+		}
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "getAllSequences",
+		"name": "Get Many",
+		"action": "Get many sequences",
+		"description": "Retrieve all email sequences in your workspace.",
+		"method": "GET",
+		"path": "/sequences",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Search query to filter sequences by name",
+				"type": "string"
+			},
+			{
+				"name": "status",
+				"in": "query",
+				"required": false,
+				"description": "Filter sequences by status. paused means launched, then paused; draft means never launched. needs-attention means not paused and using a mailbox whose sending is turned off.",
+				"type": "options",
+				"options": [
+					"running",
+					"paused",
+					"draft",
+					"completed",
+					"needs-attention"
+				]
+			},
+			{
+				"name": "folder",
+				"in": "query",
+				"required": false,
+				"description": "Filter by folder ID",
+				"type": "string"
+			},
+			{
+				"name": "sendAll",
+				"in": "query",
+				"required": false,
+				"description": "Include both archived and active sequences. Any value, including false, turns it on.",
+				"type": "boolean"
+			},
+			{
+				"name": "sortBy",
+				"in": "query",
+				"required": false,
+				"description": "Sort field. Without it, or with any other value, sequences are sorted by last_modified, newest first.",
+				"type": "options",
+				"options": [
+					"name",
+					"last_modified",
+					"created_date",
+					"scheduledAt",
+					"sent",
+					"opens",
+					"clicks",
+					"replies"
+				]
+			},
+			{
+				"name": "sortType",
+				"in": "query",
+				"required": false,
+				"description": "Sort direction. Only DESC (upper case) sorts descending; any other value sorts ascending.",
+				"type": "options",
+				"options": [
+					"ASC",
+					"DESC"
+				]
+			},
+			{
+				"name": "starred",
+				"in": "query",
+				"required": false,
+				"description": "Return only starred sequences. Any value, including false, turns this filter on.",
+				"type": "boolean"
+			},
+			{
+				"name": "archived",
+				"in": "query",
+				"required": false,
+				"description": "Return only archived sequences. Any value, including false, turns this filter on.",
+				"type": "boolean"
+			},
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Owner's user ID. Owner and admin keys only; other keys always get only their own sequences.",
+				"type": "string"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"skipIsPage": true,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "createSequence",
+		"name": "Create",
+		"action": "Create sequence",
+		"description": "Create a new automated email sequence.",
+		"method": "POST",
+		"path": "/sequences",
+		"fields": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Name of the sequence (required)",
+				"type": "string"
+			},
+			{
+				"name": "senders",
+				"in": "body",
+				"required": true,
+				"description": "Comma-separated mailbox and mailbox-folder UUIDs. Can include both mailbox IDs and folder IDs. Folder IDs here must be `email-sender` folders.",
+				"type": "string"
+			},
+			{
+				"name": "lists",
+				"in": "body",
+				"required": true,
+				"description": "Array of list UUIDs to include (required)",
+				"type": "json"
+			},
+			{
+				"name": "steps",
+				"in": "body",
+				"required": true,
+				"description": "Ordered array of sequence steps (required). Mix of email and delay steps",
+				"type": "json"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "Optional general folder ID to organize the sequence. Must be a folder created without a type (not an `email-sender` folder, which holds mailboxes).",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Ignored when creating. Star the sequence afterwards with PATCH /sequences/{id}.",
+				"type": "boolean"
+			},
+			{
+				"name": "launchTimingMode",
+				"in": "body",
+				"required": false,
+				"description": "When to launch once paused is false: 'now' (default, starts in 5 minutes) or 'schedule' (requires scheduledAt)",
+				"type": "options",
+				"options": [
+					"now",
+					"schedule"
+				]
+			},
+			{
+				"name": "scheduledAt",
+				"in": "body",
+				"required": false,
+				"description": "Launch time as a future UTC timestamp in milliseconds. Required if launchTimingMode=schedule. ISO 8601 strings are not accepted.",
+				"type": "number"
+			},
+			{
+				"name": "timezone",
+				"in": "body",
+				"required": false,
+				"description": "IANA time zone that emailSendingHours are read in (e.g. 'Asia/Calcutta', 'America/New_York'). Defaults to UTC.",
+				"type": "string",
+				"default": "UTC"
+			},
+			{
+				"name": "paused",
+				"in": "body",
+				"required": false,
+				"description": "Default true: the sequence is saved as a draft and sends nothing. Send false to launch it now or at scheduledAt.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "delayEnabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable random delay between emails",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "delayFrom",
+				"in": "body",
+				"required": false,
+				"description": "Minimum delay in minutes. Must not be more than delayTo when delayEnabled is true.",
+				"type": "number",
+				"default": 10
+			},
+			{
+				"name": "delayTo",
+				"in": "body",
+				"required": false,
+				"description": "Maximum delay in minutes",
+				"type": "number",
+				"default": 20
+			},
+			{
+				"name": "stopWhenReplyRecieved",
+				"in": "body",
+				"required": false,
+				"description": "Stop sequence when recipient replies",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "evergreen",
+				"in": "body",
+				"required": false,
+				"description": "Enable evergreen sequence (continuously running)",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "bounceThreshold",
+				"in": "body",
+				"required": false,
+				"description": "Bounce rate, in percent, at which autoPause pauses the sequence",
+				"type": "number",
+				"default": 2
+			},
+			{
+				"name": "bouncePause",
+				"in": "body",
+				"required": false,
+				"description": "Set to true by SalesBlink when autoPause paused the sequence because of bounces",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "autoPause",
+				"in": "body",
+				"required": false,
+				"description": "Enable auto-pause on high bounce rate",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "autoTagReplies",
+				"in": "body",
+				"required": false,
+				"description": "Tag each reply's outcome with AI. Defaults to true when your plan includes AI reply tagging. Works only when checkEmailReply is on. On a plan without it, the setting is saved as false.",
+				"type": "boolean"
+			},
+			{
+				"name": "stopOnOutOfOffice",
+				"in": "body",
+				"required": false,
+				"description": "Stop the sequence for a lead when they send an out-of-office or other automatic reply. When false, the lead's next emails wait until the day after the return date in the reply.",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "outOfOfficeWaitDays",
+				"in": "body",
+				"required": false,
+				"description": "If an out-of-office or automatic reply has no return date, the number of days after the reply to wait before the lead's next email. Ignored when stopOnOutOfOffice is true.",
+				"type": "number",
+				"default": 7
+			},
+			{
+				"name": "emailSendingHours",
+				"in": "body",
+				"required": false,
+				"description": "Configure sending hours for each day of the week. Must contain one entry for every day (Monday-Sunday). Each entry needs enabled, name, fromTime and toTime. At least one day must be enabled.",
+				"type": "json"
+			},
+			{
+				"name": "sendToOnlyVerifiedEmail",
+				"in": "body",
+				"required": false,
+				"description": "Only send to verified emails",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "validEmail",
+				"in": "body",
+				"required": false,
+				"description": "Send to contacts with valid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "riskyEmail",
+				"in": "body",
+				"required": false,
+				"description": "Send to contacts with risky email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "invalidEmail",
+				"in": "body",
+				"required": false,
+				"description": "Send to contacts with invalid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "checkEmailOpen",
+				"in": "body",
+				"required": false,
+				"description": "Track opens with a tracking pixel",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "checkEmailClick",
+				"in": "body",
+				"required": false,
+				"description": "Track link clicks",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "checkEmailReply",
+				"in": "body",
+				"required": false,
+				"description": "Track replies. AI reply tagging (autoTagReplies) needs it.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "checkEmailBeforeSending",
+				"in": "body",
+				"required": false,
+				"description": "Hold each email in the Outbox until it is approved. Defaults to true when you create a sequence through the API.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "plainText",
+				"in": "body",
+				"required": false,
+				"description": "Send as plain text email",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "auto_reply",
+				"in": "body",
+				"required": false,
+				"description": "Answer replies with AI when the reply's tag is one picked in the workspace's AI reply settings. Needs auto-reply turned on there and stopWhenReplyRecieved set to false.",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "matchProvider",
+				"in": "body",
+				"required": false,
+				"description": "Send from a mailbox on the same email provider as the lead",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "skip_esg",
+				"in": "body",
+				"required": false,
+				"description": "Skip leads whose email security gateway is one selected in the workspace's ESG settings",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "stopWhenReplyRecievedWhen",
+				"in": "body",
+				"required": false,
+				"description": "When to stop sequence on reply",
+				"type": "options",
+				"options": [
+					"contact",
+					"contact-with-same-domain"
+				],
+				"default": "contact"
+			},
+			{
+				"name": "bcc",
+				"in": "body",
+				"required": false,
+				"description": "BCC email address for all outgoing emails",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "getSequence",
+		"name": "Get",
+		"action": "Get sequence",
+		"description": "Retrieve detailed information about a specific sequence including steps and settings.",
+		"method": "GET",
+		"path": "/sequences/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the sequence",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "updateSequence",
+		"name": "Update",
+		"action": "Update sequence",
+		"description": "Controls pausing/resuming, starring, and updating sequence settings.",
+		"method": "PATCH",
+		"path": "/sequences/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the sequence",
+				"type": "string"
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": false,
+				"description": "Sequence name",
+				"type": "string"
+			},
+			{
+				"name": "paused",
+				"in": "body",
+				"required": false,
+				"description": "Pause (true) or resume (false) the sequence. Resuming a draft launches it.",
+				"type": "boolean"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Star the sequence",
+				"type": "boolean"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "General folder ID to move the sequence into. Must be a folder created without a type (not an `email-sender` folder, which holds mailboxes).",
+				"type": "string"
+			},
+			{
+				"name": "senders",
+				"in": "body",
+				"required": false,
+				"description": "Comma-separated mailbox and mailbox-folder UUIDs. Folder IDs here must be `email-sender` folders.",
+				"type": "string"
+			},
+			{
+				"name": "lists",
+				"in": "body",
+				"required": false,
+				"description": "List UUIDs to send to. They take effect only together with steps, which are rebuilt with these lists as the source. Without steps, the sequence keeps sending to the lists already in its flow.",
+				"type": "json"
+			},
+			{
+				"name": "launchTimingMode",
+				"in": "body",
+				"required": false,
+				"description": "Launch timing mode",
+				"type": "options",
+				"options": [
+					"now",
+					"schedule"
+				]
+			},
+			{
+				"name": "scheduledAt",
+				"in": "body",
+				"required": false,
+				"description": "Launch time as a UTC timestamp in milliseconds. ISO 8601 strings are not accepted.",
+				"type": "number"
+			},
+			{
+				"name": "timezone",
+				"in": "body",
+				"required": false,
+				"description": "IANA timezone for sending emails (e.g. 'Asia/Calcutta', 'America/New_York')",
+				"type": "string"
+			},
+			{
+				"name": "stopWhenReplyRecieved",
+				"in": "body",
+				"required": false,
+				"description": "Stop sequence when recipient replies",
+				"type": "boolean"
+			},
+			{
+				"name": "evergreen",
+				"in": "body",
+				"required": false,
+				"description": "Enable evergreen sequence",
+				"type": "boolean"
+			},
+			{
+				"name": "bounceThreshold",
+				"in": "body",
+				"required": false,
+				"description": "Bounce rate, in percent, at which autoPause pauses the sequence",
+				"type": "number"
+			},
+			{
+				"name": "bouncePause",
+				"in": "body",
+				"required": false,
+				"description": "Set to true by SalesBlink when autoPause paused the sequence because of bounces",
+				"type": "boolean"
+			},
+			{
+				"name": "autoPause",
+				"in": "body",
+				"required": false,
+				"description": "Enable auto-pause on high bounce rate",
+				"type": "boolean"
+			},
+			{
+				"name": "autoTagReplies",
+				"in": "body",
+				"required": false,
+				"description": "Tag each reply's outcome with AI. Saved as false on a plan without AI reply tagging. Works only when checkEmailReply is on.",
+				"type": "boolean"
+			},
+			{
+				"name": "stopOnOutOfOffice",
+				"in": "body",
+				"required": false,
+				"description": "Stop the sequence for a lead when they send an out-of-office or other automatic reply. When false, the lead's next emails wait until the day after the return date in the reply.",
+				"type": "boolean"
+			},
+			{
+				"name": "outOfOfficeWaitDays",
+				"in": "body",
+				"required": false,
+				"description": "If an out-of-office or automatic reply has no return date, the number of days after the reply to wait before the lead's next email. Ignored when stopOnOutOfOffice is true.",
+				"type": "number"
+			},
+			{
+				"name": "delayEnabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable sending delay",
+				"type": "boolean"
+			},
+			{
+				"name": "delayFrom",
+				"in": "body",
+				"required": false,
+				"description": "Minimum delay in minutes",
+				"type": "number"
+			},
+			{
+				"name": "delayTo",
+				"in": "body",
+				"required": false,
+				"description": "Maximum delay in minutes",
+				"type": "number"
+			},
+			{
+				"name": "emailSendingHours",
+				"in": "body",
+				"required": false,
+				"description": "Configure sending hours for each day of the week. Must contain one entry for every day (Monday-Sunday). Each entry needs enabled, name, fromTime and toTime. At least one day must be enabled.",
+				"type": "json"
+			},
+			{
+				"name": "steps",
+				"in": "body",
+				"required": false,
+				"description": "Ordered array of steps - replaces all existing steps. Email steps support an optional send_as ('new' | 'followup'); 'followup' replies in the lead's existing thread and is ignored on the first email step.",
+				"type": "json"
+			},
+			{
+				"name": "sendToOnlyVerifiedEmail",
+				"in": "body",
+				"required": false,
+				"description": "Only send to verified emails",
+				"type": "boolean"
+			},
+			{
+				"name": "validEmail",
+				"in": "body",
+				"required": false,
+				"description": "Send to contacts with valid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"type": "boolean"
+			},
+			{
+				"name": "riskyEmail",
+				"in": "body",
+				"required": false,
+				"description": "Send to contacts with risky email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"type": "boolean"
+			},
+			{
+				"name": "invalidEmail",
+				"in": "body",
+				"required": false,
+				"description": "Send to contacts with invalid email status. Applies only when sendToOnlyVerifiedEmail is true.",
+				"type": "boolean"
+			},
+			{
+				"name": "checkEmailOpen",
+				"in": "body",
+				"required": false,
+				"description": "Track opens with a tracking pixel",
+				"type": "boolean"
+			},
+			{
+				"name": "checkEmailClick",
+				"in": "body",
+				"required": false,
+				"description": "Track link clicks",
+				"type": "boolean"
+			},
+			{
+				"name": "checkEmailReply",
+				"in": "body",
+				"required": false,
+				"description": "Track replies. AI reply tagging (autoTagReplies) needs it.",
+				"type": "boolean"
+			},
+			{
+				"name": "checkEmailBeforeSending",
+				"in": "body",
+				"required": false,
+				"description": "Hold each email in the Outbox until it is approved",
+				"type": "boolean"
+			},
+			{
+				"name": "plainText",
+				"in": "body",
+				"required": false,
+				"description": "Send as plain text email",
+				"type": "boolean"
+			},
+			{
+				"name": "auto_reply",
+				"in": "body",
+				"required": false,
+				"description": "Answer replies with AI when the reply's tag is one picked in the workspace's AI reply settings. Needs auto-reply turned on there and stopWhenReplyRecieved set to false.",
+				"type": "boolean"
+			},
+			{
+				"name": "matchProvider",
+				"in": "body",
+				"required": false,
+				"description": "Match email provider when sending",
+				"type": "boolean"
+			},
+			{
+				"name": "skip_esg",
+				"in": "body",
+				"required": false,
+				"description": "Skip leads whose email security gateway is one selected in the workspace's ESG settings",
+				"type": "boolean"
+			},
+			{
+				"name": "stopWhenReplyRecievedWhen",
+				"in": "body",
+				"required": false,
+				"description": "When to stop sequence on reply",
+				"type": "options",
+				"options": [
+					"contact",
+					"contact-with-same-domain"
+				]
+			},
+			{
+				"name": "bcc",
+				"in": "body",
+				"required": false,
+				"description": "BCC email address for all outgoing emails",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "getSequenceStats",
+		"name": "Get Stats",
+		"action": "Get sequence stats",
+		"description": "Retrieve aggregated performance totals for a sequence (across all its mailboxes): leads, sent, scheduled, outbox, opens, link clicks, replies, bounces, unsubscribes, positive replies, and errors.",
+		"method": "GET",
+		"path": "/sequences/{id}/stats",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the sequence",
+				"type": "string"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Accepted for compatibility, but not applied: results are not filtered by date.",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "Accepted for compatibility, but not applied: results are not filtered by date.",
+				"type": "number"
+			},
+			{
+				"name": "sender",
+				"in": "query",
+				"required": false,
+				"description": "Accepted for compatibility, but not applied: results are not filtered by mailbox.",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "cloneSequence",
+		"name": "Clone",
+		"action": "Clone sequence",
+		"description": "Create a copy of an existing sequence, named \"<name> (Clone)\".",
+		"method": "POST",
+		"path": "/sequences/{id}/clone",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the sequence to clone",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "archiveSequence",
+		"name": "Archive or Unarchive",
+		"action": "Archive or unarchive sequence",
+		"description": "Archive or unarchive a sequence.",
+		"method": "PUT",
+		"path": "/sequences/{id}/archive",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the sequence",
+				"type": "string"
+			},
+			{
+				"name": "archived",
+				"in": "body",
+				"required": false,
+				"description": "true to archive, false to unarchive",
+				"type": "boolean",
+				"default": true
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "exportSequenceLeads",
+		"name": "Export Leads",
+		"action": "Export sequence leads",
+		"description": "Export sequence leads as CSV.",
+		"method": "GET",
+		"path": "/sequences/{id}/export",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "limit",
+				"in": "query",
+				"required": false,
+				"description": "Maximum number of leads (max 50000)",
+				"type": "number",
+				"default": 10000
+			}
+		],
+		"download": true
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "updateSequenceStatus",
+		"name": "Update Status",
+		"action": "Update sequence status",
+		"description": "Start, pause, stop, or archive a sequence.",
+		"method": "POST",
+		"path": "/sequences/{id}/status",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "status",
+				"in": "body",
+				"required": true,
+				"description": "",
+				"type": "options",
+				"options": [
+					"ACTIVE",
+					"PAUSED",
+					"STOPPED",
+					"ARCHIVED"
+				]
+			}
+		]
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "getSequenceLeads",
+		"name": "Get Leads",
+		"action": "Get sequence leads",
+		"description": "List leads in a sequence.",
+		"method": "GET",
+		"path": "/sequences/{id}/leads",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "status",
+				"in": "query",
+				"required": false,
+				"description": "Filter by lead status: not_contacted/contacted are evaluated on the lead's first-outreach task (first email not yet sent / sent); opened/clicked/replied/bounced/unsubscribed match engagement on any step of the sequence.",
+				"type": "options",
+				"options": [
+					"not_contacted",
+					"contacted",
+					"opened",
+					"clicked",
+					"replied",
+					"bounced",
+					"unsubscribed"
+				]
+			}
+		],
+		"paging": "skip",
+		"pageMax": 500,
+		"itemsPath": "data",
+		"shortPages": true
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "getLeadMessages",
+		"name": "Get Lead Message History",
+		"action": "Get lead message history in sequence",
+		"description": "Message history for a lead in a sequence, newest first.",
+		"method": "GET",
+		"path": "/sequences/{id}/leads/{leadId}/messages",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "leadId",
+				"in": "path",
+				"required": true,
+				"description": "The lead ID",
+				"type": "string"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms)",
+				"type": "number"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 500,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "sequence",
+		"resourceName": "Sequence",
+		"operation": "unsubscribeLeadFromSequence",
+		"name": "Remove Lead",
+		"action": "Remove lead from sequence",
+		"description": "Removes a lead from this specific sequence only (deletes their pending tasks and scheduled logs for this sequence).",
+		"method": "POST",
+		"path": "/sequences/{id}/leads/{leadId}/unsubscribe",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "leadId",
+				"in": "path",
+				"required": true,
+				"description": "The lead ID",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "user",
+		"resourceName": "User",
+		"operation": "getAllUsers",
+		"name": "Get Many",
+		"action": "Get many users",
+		"description": "Lists every user in this workspace with their workspace memberships.",
+		"method": "GET",
+		"path": "/users",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Accepted for compatibility, but currently not applied.",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "query",
+				"required": false,
+				"description": "Accepted for compatibility, but currently not applied.",
+				"type": "boolean"
+			},
+			{
+				"name": "archived",
+				"in": "query",
+				"required": false,
+				"description": "Accepted for compatibility, but currently not applied.",
+				"type": "boolean"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "user",
+		"resourceName": "User",
+		"operation": "addUser",
+		"name": "Add",
+		"action": "Add user",
+		"description": "Invites a user to this workspace by email and sends the invitation.",
+		"method": "POST",
+		"path": "/users",
+		"fields": [
+			{
+				"name": "email",
+				"in": "body",
+				"required": true,
+				"description": "Email address to invite.",
+				"type": "string"
+			},
+			{
+				"name": "role",
+				"in": "body",
+				"required": false,
+				"description": "Permission level to grant the invited user.",
+				"type": "options",
+				"options": [
+					"client",
+					"user",
+					"admin",
+					"developer"
+				],
+				"default": "user"
+			},
+			{
+				"name": "url",
+				"in": "body",
+				"required": false,
+				"description": "Only used for mobile app links (`exp://`). Otherwise the invite opens the SalesBlink sign-up page.",
+				"type": "string"
+			}
+		],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "getAllSenders",
+		"name": "Get Many",
+		"action": "Get many mailboxes",
+		"description": "Lists the mailboxes (called senders in the API) in your workspace as a flat list, not grouped by folder.",
+		"method": "GET",
+		"path": "/senders",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Part of the mailbox's email address or alias",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "query",
+				"required": false,
+				"description": "Mailbox folder ID (a folder created with `type: email-sender`)",
+				"type": "string"
+			},
+			{
+				"name": "filter",
+				"in": "query",
+				"required": false,
+				"description": "Status filter: `has-error` (sending stopped by an error), `connecting` (connection check not finished), `connected`, `warmup-active` (warmup on and the mailbox can send and receive), `warmup-paused` (warmup on but sending or receiving is off), `ready-for-outreach`, `no-custom-domain` (no custom tracking domain). Other values are ignored.",
+				"type": "options",
+				"options": [
+					"has-error",
+					"connecting",
+					"connected",
+					"warmup-active",
+					"warmup-paused",
+					"ready-for-outreach",
+					"no-custom-domain"
+				]
+			},
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner user ID (admin/owner only)",
+				"type": "string"
+			},
+			{
+				"name": "fetchSentCount",
+				"in": "query",
+				"required": false,
+				"description": "Include `emailsSent`, the number of emails each mailbox sent today (UTC). Any non-empty value turns it on.",
+				"type": "boolean"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"skipIsPage": true,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "getSenderConnectLink",
+		"name": "Get Connect Link",
+		"action": "Get mailbox connect link",
+		"description": "Returns a sign-in link to the Mailboxes page of the SalesBlink app, where the user connects a mailbox.",
+		"method": "GET",
+		"path": "/senders/connect-link",
+		"fields": []
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "getBulkSenderConnectLink",
+		"name": "Get Bulk Upload Link",
+		"action": "Get bulk mailbox upload link",
+		"description": "Returns a sign-in link to the Mailboxes page of the SalesBlink app, where the user uploads mailboxes in bulk.",
+		"method": "GET",
+		"path": "/senders/bulk-connect-link",
+		"fields": []
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "addSender",
+		"name": "Add SMTP Mailbox",
+		"action": "Add SMTP mailbox",
+		"description": "Connects an SMTP/IMAP mailbox.",
+		"method": "POST",
+		"path": "/senders/add-sender",
+		"fields": [
+			{
+				"name": "from_email",
+				"in": "body",
+				"required": true,
+				"description": "Mailbox email address",
+				"type": "string"
+			},
+			{
+				"name": "password",
+				"in": "body",
+				"required": true,
+				"description": "SMTP password. Also used for IMAP unless `imap_user_name` and `imap_password` are both sent.",
+				"type": "string"
+			},
+			{
+				"name": "smtp_host",
+				"in": "body",
+				"required": true,
+				"description": "SMTP server hostname or IP address. Local and private addresses are refused.",
+				"type": "string"
+			},
+			{
+				"name": "smtp_port",
+				"in": "body",
+				"required": true,
+				"description": "SMTP server port (e.g. 465, 587)",
+				"type": "number"
+			},
+			{
+				"name": "from_name",
+				"in": "body",
+				"required": false,
+				"description": "Display name in the From header",
+				"type": "string",
+				"default": "Admin User"
+			},
+			{
+				"name": "user_name",
+				"in": "body",
+				"required": false,
+				"description": "SMTP username (defaults to from_email)",
+				"type": "string"
+			},
+			{
+				"name": "imap_host",
+				"in": "body",
+				"required": false,
+				"description": "IMAP server hostname. Leave it out for an SMTP-only mailbox, which can't warm up or receive replies.",
+				"type": "string"
+			},
+			{
+				"name": "imap_port",
+				"in": "body",
+				"required": false,
+				"description": "IMAP server port (e.g. 993). Required when `imap_host` is set.",
+				"type": "number"
+			},
+			{
+				"name": "imap_user_name",
+				"in": "body",
+				"required": false,
+				"description": "IMAP username, if it differs from `from_email`. Used only together with `imap_password`.",
+				"type": "string"
+			},
+			{
+				"name": "imap_password",
+				"in": "body",
+				"required": false,
+				"description": "IMAP password, if it differs from `password`. Used only together with `imap_user_name`.",
+				"type": "string"
+			},
+			{
+				"name": "warmup_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable email warmup (requires IMAP)",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "auto_ramp_up_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable automatic warmup ramp-up",
+				"type": "boolean",
+				"default": true
+			},
+			{
+				"name": "total_warmup_per_day",
+				"in": "body",
+				"required": false,
+				"description": "Initial warmup emails per day (1-50)",
+				"type": "number",
+				"default": 1
+			},
+			{
+				"name": "ramp_up_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Daily warmup ramp-up increment (1-50)",
+				"type": "number",
+				"default": 1
+			},
+			{
+				"name": "max_daily_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Maximum warmup emails per day (1-50). Depending on how warmup is configured, replies are counted inside this limit or sent on top of it.",
+				"type": "number",
+				"default": 30
+			},
+			{
+				"name": "starting_warmup_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Starting warmup frequency (1-50, capped at max_daily_frequency)",
+				"type": "number",
+				"default": 1
+			},
+			{
+				"name": "warmup_tag",
+				"in": "body",
+				"required": false,
+				"description": "Warmup filter tag. One is generated when left out.",
+				"type": "string"
+			},
+			{
+				"name": "inbox_enable",
+				"in": "body",
+				"required": false,
+				"description": "Ignored: inbox monitoring is always on for a mailbox with IMAP and off for an SMTP-only one.",
+				"type": "boolean"
+			},
+			{
+				"name": "inbox_path",
+				"in": "body",
+				"required": false,
+				"description": "IMAP inbox folder path",
+				"type": "string",
+				"default": "INBOX"
+			},
+			{
+				"name": "spam_path",
+				"in": "body",
+				"required": false,
+				"description": "IMAP spam folder path",
+				"type": "string"
+			},
+			{
+				"name": "pause_cold_emails_when_health_low",
+				"in": "body",
+				"required": false,
+				"description": "Pause cold emails when mailbox health drops below the threshold",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "pause_cold_emails_health_threshold",
+				"in": "body",
+				"required": false,
+				"description": "Health score threshold for pausing cold emails (0-100)",
+				"type": "number",
+				"default": 80
+			},
+			{
+				"name": "sequence_auto_ramp_up_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Ramp up the daily sequence sending limit. When off, the limit is `sequence_max_daily_frequency`.",
+				"type": "boolean",
+				"default": false
+			},
+			{
+				"name": "sequence_initial_daily_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Starting daily sequence sending limit (capped at the maximum)",
+				"type": "number",
+				"default": 30
+			},
+			{
+				"name": "sequence_ramp_up_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Daily sequence ramp-up increment",
+				"type": "number",
+				"default": 3
+			},
+			{
+				"name": "sequence_max_daily_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Maximum daily sequence sending limit. `max_emails_per_day` is accepted as another name.",
+				"type": "number",
+				"default": 30
+			},
+			{
+				"name": "signature_id",
+				"in": "body",
+				"required": false,
+				"description": "ID or name of one of your signatures in this workspace. Ignored when none matches.",
+				"type": "string"
+			},
+			{
+				"name": "custom_tracking_url",
+				"in": "body",
+				"required": false,
+				"description": "Custom tracking domain. A verified click-tracking domain of yours is used right away; any other domain is added as a new click-tracking domain when the mailbox connects, and still needs its DNS record.",
+				"type": "string"
+			},
+			{
+				"name": "dkim_identifier",
+				"in": "body",
+				"required": false,
+				"description": "DKIM identifier",
+				"type": "string"
+			},
+			{
+				"name": "reply_to_email",
+				"in": "body",
+				"required": false,
+				"description": "Reply-to email address override",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "addBulkSenders",
+		"name": "Add in Bulk",
+		"action": "Add mailboxes in bulk",
+		"description": "Upload a CSV file of SMTP/IMAP mailboxes.",
+		"method": "POST",
+		"path": "/senders/add-bulk-senders",
+		"fields": [],
+		"upload": {
+			"field": "csvFile",
+			"required": true
+		}
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "updateSender",
+		"name": "Update",
+		"action": "Update mailbox",
+		"description": "Updates a mailbox's warmup, inbox, signature, tracking domain and sending settings.",
+		"method": "PATCH",
+		"path": "/senders/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "Mailbox ID",
+				"type": "string"
+			},
+			{
+				"name": "warmup_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable/disable warmup. On a new DFY mailbox, turning warmup on cancels the automatic start 48 hours after it first connects. Leaving it off does not: warmup still starts at the 48-hour mark.",
+				"type": "boolean"
+			},
+			{
+				"name": "warmup_urls",
+				"in": "body",
+				"required": false,
+				"description": "Warmup link IDs (the `id` values from GET /warmup-links) to insert into warmup emails. An empty array removes all links. Requires a plan with warmup links.",
+				"type": "json"
+			},
+			{
+				"name": "warmup_templates",
+				"in": "body",
+				"required": false,
+				"description": "IDs of this workspace's email templates to warm up. An empty array removes all. Requires a plan with warmup templates.",
+				"type": "json"
+			},
+			{
+				"name": "auto_ramp_up_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable auto ramp-up. The daily limit starts at starting_warmup_frequency and grows by ramp_up_frequency each day up to max_daily_frequency.",
+				"type": "boolean"
+			},
+			{
+				"name": "ramp_up_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Daily increment when auto ramp-up is on",
+				"type": "number"
+			},
+			{
+				"name": "max_daily_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Daily warmup limit (1-50, default 30). Depending on how warmup is configured, replies are counted inside this limit or sent on top of it. With auto ramp-up off this is the daily limit; with it on, the ceiling. A new mailbox starts at 1, adds 1 a day and stops at 30.",
+				"type": "number"
+			},
+			{
+				"name": "starting_warmup_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Initial daily limit when auto ramp-up is on",
+				"type": "number"
+			},
+			{
+				"name": "warmup_taper_disabled",
+				"in": "body",
+				"required": false,
+				"description": "\"Keep full warmup volume after ready\". When the warmup taper is on, a mailbox that is ready for outreach drops to about 10 warmup emails a day; true keeps it sending up to its daily warmup limit. `\"true\"` and `\"false\"` are accepted too.",
+				"type": "boolean"
+			},
+			{
+				"name": "open_rate",
+				"in": "body",
+				"required": false,
+				"description": "Open rate percentage",
+				"type": "number"
+			},
+			{
+				"name": "spam_protection",
+				"in": "body",
+				"required": false,
+				"description": "Spam protection percentage",
+				"type": "number"
+			},
+			{
+				"name": "read_emulation",
+				"in": "body",
+				"required": false,
+				"description": "Read emulation percentage",
+				"type": "number"
+			},
+			{
+				"name": "warmup_keyword",
+				"in": "body",
+				"required": false,
+				"description": "Warmup filter tag, at most 100 characters (the app uses two words joined by a dash). It is in every warmup email this mailbox receives (in the body, and in the subject unless subject tags are turned off); a filter on the email body catches both.",
+				"type": "string"
+			},
+			{
+				"name": "warmup_schedule",
+				"in": "body",
+				"required": false,
+				"description": "Days and time slots when warmup emails and replies may be sent. Same shape as `warmupSchedule` in `GET /senders`. Omitted timezone or days keep their stored values. null or enabled false switches the schedule off (sends throughout the day) and keeps the stored days.",
+				"type": "json",
+				"object": true
+			},
+			{
+				"name": "sequence_auto_ramp_up_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable sequence auto ramp-up",
+				"type": "boolean"
+			},
+			{
+				"name": "sequence_initial_daily_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Initial daily sequence sends",
+				"type": "number"
+			},
+			{
+				"name": "sequence_ramp_up_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Sequence ramp-up increment",
+				"type": "number"
+			},
+			{
+				"name": "sequence_max_daily_frequency",
+				"in": "body",
+				"required": false,
+				"description": "Max daily sequence sends",
+				"type": "number"
+			},
+			{
+				"name": "pause_cold_emails_when_health_low",
+				"in": "body",
+				"required": false,
+				"description": "Pause cold emails when health is low",
+				"type": "boolean"
+			},
+			{
+				"name": "pause_cold_emails_health_threshold",
+				"in": "body",
+				"required": false,
+				"description": "Health threshold to pause at",
+				"type": "number"
+			},
+			{
+				"name": "inbox_enabled",
+				"in": "body",
+				"required": false,
+				"description": "Enable inbox monitoring",
+				"type": "boolean"
+			},
+			{
+				"name": "inbox_path",
+				"in": "body",
+				"required": false,
+				"description": "Inbox folder path",
+				"type": "string"
+			},
+			{
+				"name": "spam_path",
+				"in": "body",
+				"required": false,
+				"description": "Spam folder path",
+				"type": "string"
+			},
+			{
+				"name": "signature",
+				"in": "body",
+				"required": false,
+				"description": "Signature ID (from `GET /signatures`). An empty string removes the signature.",
+				"type": "string"
+			},
+			{
+				"name": "reply_to",
+				"in": "body",
+				"required": false,
+				"description": "Reply-to email address",
+				"type": "string"
+			},
+			{
+				"name": "dkim_identifier",
+				"in": "body",
+				"required": false,
+				"description": "DKIM identifier",
+				"type": "string"
+			},
+			{
+				"name": "use_custom_tracking_domain",
+				"in": "body",
+				"required": false,
+				"description": "Use custom tracking domain",
+				"type": "boolean"
+			},
+			{
+				"name": "tracking_domain",
+				"in": "body",
+				"required": false,
+				"description": "Custom domain ID (from `GET /domains`). Send it together with `use_custom_tracking_domain: true`.",
+				"type": "string"
+			},
+			{
+				"name": "folder",
+				"in": "body",
+				"required": false,
+				"description": "Mailbox folder ID to move the mailbox into. Must be a folder created with `type: email-sender`. Pass an empty string to remove the mailbox from its current folder.",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "reconnectSender",
+		"name": "Reconnect",
+		"action": "Reconnect mailbox",
+		"description": "Reconnects a mailbox that lost its connection.",
+		"method": "POST",
+		"path": "/senders/{id}/reconnect",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "Mailbox ID",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "getSenderHealth",
+		"name": "Get Health",
+		"action": "Get mailbox health",
+		"description": "Returns a mailbox's health score with its connection state and its sending numbers for the last 7 days.",
+		"method": "GET",
+		"path": "/senders/{id}/health",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "Mailbox ID",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "getSenderWarmupStats",
+		"name": "Get Warmup Stats",
+		"action": "Get mailbox warmup stats",
+		"description": "Daily warmup counts for a mailbox, oldest day first, plus a breakdown by receiving provider.",
+		"method": "GET",
+		"path": "/senders/{id}/warmup-stats",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "Mailbox ID",
+				"type": "string"
+			},
+			{
+				"name": "days",
+				"in": "query",
+				"required": false,
+				"description": "Number of days to look back (30 by default, at most 90)",
+				"type": "number",
+				"default": 30
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "fetchSenderMessages",
+		"name": "Fetch Messages",
+		"action": "Fetch mailbox messages",
+		"description": "Returns a mailbox's sent emails and received replies, newest first, 50 per request.",
+		"method": "POST",
+		"path": "/senders/{id}/fetch-messages",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "Mailbox ID",
+				"type": "string"
+			},
+			{
+				"name": "skip",
+				"in": "query",
+				"required": false,
+				"description": "Number of messages to skip for pagination",
+				"type": "number",
+				"default": 0
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "fetchMultipleSenderMessages",
+		"name": "Fetch Messages of Several Mailboxes",
+		"action": "Fetch messages of several mailboxes",
+		"description": "Returns sent emails and received replies across several mailboxes, newest first, 50 per request.",
+		"method": "POST",
+		"path": "/senders/multi/fetch-messages",
+		"fields": [
+			{
+				"name": "skip",
+				"in": "query",
+				"required": false,
+				"description": "Number of messages to skip for pagination",
+				"type": "number",
+				"default": 0
+			},
+			{
+				"name": "ids",
+				"in": "body",
+				"required": true,
+				"description": "Mailbox IDs. `sender_ids` is accepted as another name. Only the first 100 are used.",
+				"type": "json"
+			}
+		]
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "initializeGoogleOauth",
+		"name": "Initialize Google OAuth",
+		"action": "Initialize Google OAuth for mailbox",
+		"description": "Returns `auth_url`, a Google sign-in URL.",
+		"method": "POST",
+		"path": "/oauth/google",
+		"fields": []
+	},
+	{
+		"resource": "mailbox",
+		"resourceName": "Mailbox",
+		"operation": "initializeOutlookOauth",
+		"name": "Initialize Outlook OAuth",
+		"action": "Initialize Outlook OAuth for mailbox",
+		"description": "Returns `auth_url`, a Microsoft sign-in URL.",
+		"method": "POST",
+		"path": "/oauth/outlook",
+		"fields": []
+	},
+	{
+		"resource": "folder",
+		"resourceName": "Folder",
+		"operation": "getAllFolders",
+		"name": "Get Many",
+		"action": "Get many folders",
+		"description": "Lists the folders the API key's user created in this workspace (folders belong to the user who made them, whatever their role).",
+		"method": "GET",
+		"path": "/folders",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Part of the folder name (not case-sensitive)",
+				"type": "string"
+			},
+			{
+				"name": "type",
+				"in": "query",
+				"required": false,
+				"description": "`all` returns every folder (default), `general` returns folders that aren't mailbox folders, `email-sender` returns mailbox folders only.",
+				"type": "options",
+				"options": [
+					"all",
+					"general",
+					"email-sender"
+				]
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "folder",
+		"resourceName": "Folder",
+		"operation": "createFolder",
+		"name": "Create",
+		"action": "Create folder",
+		"description": "Creates a folder.",
+		"method": "POST",
+		"path": "/folders",
+		"fields": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Name of the folder",
+				"type": "string"
+			},
+			{
+				"name": "type",
+				"in": "body",
+				"required": false,
+				"description": "Only \"email-sender\" is supported, or omit the type to create a general folder.",
+				"type": "options",
+				"options": [
+					"email-sender"
+				]
+			}
+		]
+	},
+	{
+		"resource": "list",
+		"resourceName": "List",
+		"operation": "addContacts",
+		"name": "Add Leads",
+		"action": "Add leads to list",
+		"description": "Add multiple leads (contacts) to an existing list.",
+		"method": "POST",
+		"path": "/contacts",
+		"fields": [
+			{
+				"name": "list_id",
+				"in": "body",
+				"required": true,
+				"description": "The list ID to add leads to",
+				"type": "string"
+			},
+			{
+				"name": "contacts",
+				"in": "body",
+				"required": true,
+				"description": "Array of lead objects to add (max 500). All field names must be snake_case.",
+				"type": "json"
+			},
+			{
+				"name": "remove_duplicates",
+				"in": "body",
+				"required": false,
+				"description": "Automatically remove duplicate emails from the list",
+				"type": "boolean"
+			},
+			{
+				"name": "source",
+				"in": "body",
+				"required": false,
+				"description": "Optional. Where these leads come from. Stored on each lead only when sent together with a valid `source_reference`. `lead_database` is an export from a lead database you are licensed to use.",
+				"type": "options",
+				"options": [
+					"csv_upload",
+					"crm_import",
+					"lead_database",
+					"form_signup",
+					"existing_customer",
+					"event_attendee"
+				]
+			},
+			{
+				"name": "source_reference",
+				"in": "body",
+				"required": false,
+				"description": "Optional. Names the file, CRM, lead database export, form or event the leads come from.",
+				"type": "string"
+			}
+		],
+		"custom": true
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "removeContact",
+		"name": "Remove From List",
+		"action": "Remove lead from list",
+		"description": "Remove a single lead from a list by their email address.",
+		"method": "POST",
+		"path": "/contacts/remove",
+		"fields": [
+			{
+				"name": "list_id",
+				"in": "body",
+				"required": true,
+				"description": "The list ID",
+				"type": "string"
+			},
+			{
+				"name": "email",
+				"in": "body",
+				"required": true,
+				"description": "The email address of the lead to remove (required)",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "updateLead",
+		"name": "Update",
+		"action": "Update lead",
+		"description": "Update lead properties.",
+		"method": "PATCH",
+		"path": "/leads/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the lead (contact)",
+				"type": "string"
+			},
+			{
+				"name": "first_name",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "string"
+			},
+			{
+				"name": "last_name",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "string"
+			},
+			{
+				"name": "email",
+				"in": "body",
+				"required": false,
+				"description": "International addresses are accepted. Follows the email rule of `POST /contacts`.",
+				"type": "string"
+			},
+			{
+				"name": "phone",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "string"
+			},
+			{
+				"name": "company_name",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "string"
+			},
+			{
+				"name": "job_title",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "string"
+			},
+			{
+				"name": "starred",
+				"in": "body",
+				"required": false,
+				"description": "Mark/unmark the lead as starred. This is a contact setting, not a data field/column.",
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "moveLead",
+		"name": "Move to Another List",
+		"action": "Move lead to another list",
+		"description": "Move a lead from one list to another.",
+		"method": "PUT",
+		"path": "/leads/{id}/move",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the lead to move",
+				"type": "string"
+			},
+			{
+				"name": "list_id",
+				"in": "body",
+				"required": true,
+				"description": "Destination list ID",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "unsubscribeLeadGlobally",
+		"name": "Unsubscribe Globally",
+		"action": "Unsubscribe lead globally",
+		"description": "Unsubscribes a lead globally.",
+		"method": "POST",
+		"path": "/leads/{id}/unsubscribe",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The lead ID",
+				"type": "string"
+			},
+			{
+				"name": "domain",
+				"in": "body",
+				"required": false,
+				"description": "Set to `true` to block the lead's whole business domain in this workspace instead of the one address. Free and disposable email domains cannot be blocked.",
+				"type": "boolean",
+				"default": false
+			}
+		]
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "archiveContact",
+		"name": "Archive or Unarchive",
+		"action": "Archive or unarchive lead",
+		"description": "Archive or unarchive a lead (contact).",
+		"method": "PUT",
+		"path": "/contacts/{id}/archive",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The lead's `id`, as returned by `GET /lists/{id}/leads`",
+				"type": "string"
+			},
+			{
+				"name": "archived",
+				"in": "body",
+				"required": false,
+				"description": "true to archive, false to unarchive",
+				"type": "boolean",
+				"default": true
+			}
+		]
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "getLeadActivityByEmail",
+		"name": "Get Activity by Email",
+		"action": "Get lead activity by email",
+		"description": "Activity of a lead, found by email.",
+		"method": "GET",
+		"path": "/leads/activity",
+		"fields": [
+			{
+				"name": "email",
+				"in": "query",
+				"required": true,
+				"description": "The lead's email address. Matching ignores case and accepts international addresses.",
+				"type": "string"
+			},
+			{
+				"name": "sequence_id",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms), inclusive",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms), inclusive",
+				"type": "number"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 500,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "lead",
+		"resourceName": "Lead",
+		"operation": "getLeadActivityById",
+		"name": "Get Activity by ID",
+		"action": "Get lead activity by ID",
+		"description": "Activity of a lead, found by lead ID.",
+		"method": "GET",
+		"path": "/leads/{id}/activity",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The lead ID (the `id` field of the lead)",
+				"type": "string"
+			},
+			{
+				"name": "sequence_id",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms), inclusive",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms), inclusive",
+				"type": "number"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 500,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "activity",
+		"resourceName": "Activity",
+		"operation": "getSent",
+		"name": "Get Sent",
+		"action": "Get sent activity",
+		"description": "Retrieve a log of all sent emails across your sequences, newest first.",
+		"method": "GET",
+		"path": "/sent",
+		"fields": [
+			{
+				"name": "sequence_id",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "recipient_email_address",
+				"in": "query",
+				"required": false,
+				"description": "Filter by recipient email",
+				"type": "string"
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"required": false,
+				"description": "Filter events since timestamp (Unix timestamp in milliseconds)",
+				"type": "number"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms) for date range",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms) for date range",
+				"type": "number"
+			}
+		],
+		"paging": "page",
+		"pageMax": 100,
+		"itemsPath": "",
+		"collection": "filters"
+	},
+	{
+		"resource": "activity",
+		"resourceName": "Activity",
+		"operation": "getOpens",
+		"name": "Get Opens",
+		"action": "Get opens activity",
+		"description": "Retrieve email open events to measure engagement, newest first.",
+		"method": "GET",
+		"path": "/opens",
+		"fields": [
+			{
+				"name": "sequence_id",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "recipient_email_address",
+				"in": "query",
+				"required": false,
+				"description": "Filter by recipient email",
+				"type": "string"
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"required": false,
+				"description": "Filter events since timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms)",
+				"type": "number"
+			}
+		],
+		"paging": "page",
+		"pageMax": 100,
+		"itemsPath": "",
+		"collection": "filters"
+	},
+	{
+		"resource": "activity",
+		"resourceName": "Activity",
+		"operation": "getClicks",
+		"name": "Get Clicks",
+		"action": "Get clicks activity",
+		"description": "Retrieve link click events to measure engagement, newest first.",
+		"method": "GET",
+		"path": "/clicks",
+		"fields": [
+			{
+				"name": "sequence_id",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "recipient_email_address",
+				"in": "query",
+				"required": false,
+				"description": "Filter by recipient email",
+				"type": "string"
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"required": false,
+				"description": "Filter events since timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms)",
+				"type": "number"
+			}
+		],
+		"paging": "page",
+		"pageMax": 100,
+		"itemsPath": "",
+		"collection": "filters"
+	},
+	{
+		"resource": "activity",
+		"resourceName": "Activity",
+		"operation": "getReplies",
+		"name": "Get Replies",
+		"action": "Get replies activity",
+		"description": "Retrieve email reply events to track responses, newest first.",
+		"method": "GET",
+		"path": "/replies",
+		"fields": [
+			{
+				"name": "sequence_id",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "recipient_email_address",
+				"in": "query",
+				"required": false,
+				"description": "Filter by recipient email",
+				"type": "string"
+			},
+			{
+				"name": "since",
+				"in": "query",
+				"required": false,
+				"description": "Filter events since timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms)",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms)",
+				"type": "number"
+			}
+		],
+		"paging": "page",
+		"pageMax": 100,
+		"itemsPath": "",
+		"collection": "filters"
+	},
+	{
+		"resource": "workspace",
+		"resourceName": "Workspace",
+		"operation": "getAllWorkspaces",
+		"name": "Get Many",
+		"action": "Get many workspaces",
+		"description": "Lists every workspace the API key's user belongs to, with the user's permission in each.",
+		"method": "GET",
+		"path": "/workspaces",
+		"fields": [],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "workspace",
+		"resourceName": "Workspace",
+		"operation": "createWorkspace",
+		"name": "Create",
+		"action": "Create workspace",
+		"description": "Creates a workspace owned by the API key's user, on the plan of their main account.",
+		"method": "POST",
+		"path": "/workspaces",
+		"fields": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Name of the workspace (4 to 100 characters)",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "workspace",
+		"resourceName": "Workspace",
+		"operation": "updateWorkspace",
+		"name": "Update",
+		"action": "Update workspace",
+		"description": "Renames a workspace.",
+		"method": "PATCH",
+		"path": "/workspaces/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the workspace",
+				"type": "string"
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "New name for the workspace (4 to 100 characters)",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "inboxPlacement",
+		"resourceName": "Inbox Placement",
+		"operation": "getInboxPlacementTests",
+		"name": "Get Many",
+		"action": "Get many inbox placement tests",
+		"description": "Lists inbox placement tests in this workspace, newest first.",
+		"method": "GET",
+		"path": "/inbox-placement",
+		"fields": [
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner (admin/owner only)",
+				"type": "string"
+			},
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Part of the test name",
+				"type": "string"
+			},
+			{
+				"name": "status",
+				"in": "query",
+				"required": false,
+				"description": "Filter by status. `completed` leaves out recurring tests.",
+				"type": "options",
+				"options": [
+					"pending",
+					"sending",
+					"tracking",
+					"completed",
+					"failed",
+					"stopped"
+				]
+			},
+			{
+				"name": "mode",
+				"in": "query",
+				"required": false,
+				"description": "Filter by mode",
+				"type": "options",
+				"options": [
+					"one-time",
+					"recurring"
+				]
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "inboxPlacement",
+		"resourceName": "Inbox Placement",
+		"operation": "createInboxPlacementTest",
+		"name": "Create",
+		"action": "Create inbox placement test",
+		"description": "Creates an inbox placement test.",
+		"method": "POST",
+		"path": "/inbox-placement",
+		"fields": [
+			{
+				"name": "name",
+				"in": "body",
+				"required": true,
+				"description": "Name of the test (min 3 characters)",
+				"type": "string"
+			},
+			{
+				"name": "mode",
+				"in": "body",
+				"required": true,
+				"description": "Test mode",
+				"type": "options",
+				"options": [
+					"one-time",
+					"recurring"
+				]
+			},
+			{
+				"name": "source",
+				"in": "body",
+				"required": true,
+				"description": "Source of test content",
+				"type": "options",
+				"options": [
+					"from-salesblink",
+					"from-outside"
+				]
+			},
+			{
+				"name": "content_type",
+				"in": "body",
+				"required": false,
+				"description": "Required for a recurring `from-outside` test. Defaults for `from-salesblink` as described above.",
+				"type": "options",
+				"options": [
+					"custom",
+					"sequence",
+					"template"
+				]
+			},
+			{
+				"name": "sender_id",
+				"in": "body",
+				"required": false,
+				"description": "Older single-mailbox form. Can't be combined with `email_senders`.",
+				"type": "string"
+			},
+			{
+				"name": "email_senders",
+				"in": "body",
+				"required": false,
+				"description": "Mailboxes and mailbox folders to send from, as `{ key, value, label, serviceName }` objects (`serviceName: \"folder\"` for a folder). A folder without mailboxes is refused.",
+				"type": "json"
+			},
+			{
+				"name": "subject",
+				"in": "body",
+				"required": false,
+				"description": "Subject line (required for custom content_type)",
+				"type": "string"
+			},
+			{
+				"name": "body",
+				"in": "body",
+				"required": false,
+				"description": "Email body HTML (required for custom content_type)",
+				"type": "string"
+			},
+			{
+				"name": "sequence_id",
+				"in": "body",
+				"required": false,
+				"description": "Sequence ID (required for sequence content_type)",
+				"type": "string"
+			},
+			{
+				"name": "template_id",
+				"in": "body",
+				"required": false,
+				"description": "Template ID (required for template or sequence content_type)",
+				"type": "string"
+			},
+			{
+				"name": "schedule_day",
+				"in": "body",
+				"required": false,
+				"description": "Day of week for recurring tests (0=Sunday, 6=Saturday)",
+				"type": "number"
+			},
+			{
+				"name": "plainText",
+				"in": "body",
+				"required": false,
+				"description": "Send as plain text instead of HTML",
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"resource": "inboxPlacement",
+		"resourceName": "Inbox Placement",
+		"operation": "pauseInboxPlacementTest",
+		"name": "Stop",
+		"action": "Stop inbox placement test",
+		"description": "Stops a recurring test: its status becomes `stopped` and no more runs are scheduled.",
+		"method": "PUT",
+		"path": "/inbox-placement/{id}/pause",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the test",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "inboxPlacement",
+		"resourceName": "Inbox Placement",
+		"operation": "deleteInboxPlacementTest",
+		"name": "Delete",
+		"action": "Delete inbox placement test",
+		"description": "Deletes a test and its pending tracking tasks.",
+		"method": "DELETE",
+		"path": "/inbox-placement/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The unique identifier of the test",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "report",
+		"resourceName": "Report",
+		"operation": "getReports",
+		"name": "Get Many",
+		"action": "Get many reports",
+		"description": "Retrieve activity reports with filtering, newest first by default.",
+		"method": "GET",
+		"path": "/reports",
+		"fields": [
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms). The whole day is included",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms). The whole day is included",
+				"type": "number"
+			},
+			{
+				"name": "type",
+				"in": "query",
+				"required": false,
+				"description": "Filter by log type, e.g. 'outreach'. Separate several types with commas, e.g. 'open,click,reply'. Other types include 'bounce', 'unsubscribed' and 'error'. Without it, all types are returned",
+				"type": "string"
+			},
+			{
+				"name": "sequence",
+				"in": "query",
+				"required": false,
+				"description": "Filter by sequence ID",
+				"type": "string"
+			},
+			{
+				"name": "node",
+				"in": "query",
+				"required": false,
+				"description": "Filter by node/template ID",
+				"type": "string"
+			},
+			{
+				"name": "email",
+				"in": "query",
+				"required": false,
+				"description": "Filter by recipient email",
+				"type": "string"
+			},
+			{
+				"name": "sender",
+				"in": "query",
+				"required": false,
+				"description": "Filter by mailbox ID",
+				"type": "string"
+			},
+			{
+				"name": "message",
+				"in": "query",
+				"required": false,
+				"description": "Filter by exact log message, e.g. 'Sent'",
+				"type": "string"
+			},
+			{
+				"name": "hideScheduled",
+				"in": "query",
+				"required": false,
+				"description": "Set to `1` to leave out 'Scheduled' logs. Each sent email also has one. Ignored when `message` is set",
+				"type": "options",
+				"options": [
+					"1"
+				]
+			},
+			{
+				"name": "timezone",
+				"in": "query",
+				"required": false,
+				"description": "IANA timezone the `from` and `to` days are in, e.g. `Europe/Berlin`",
+				"type": "string"
+			},
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner user ID (admin/owner only)",
+				"type": "string"
+			},
+			{
+				"name": "sortBy",
+				"in": "query",
+				"required": false,
+				"description": "Sort field. `Date` is the only value with an effect. Without it, the newest entries come first",
+				"type": "options",
+				"options": [
+					"Date"
+				]
+			},
+			{
+				"name": "sortType",
+				"in": "query",
+				"required": false,
+				"description": "Sort direction, used with `sortBy=Date`. `DESC` puts the newest entries first. Any other value, including lowercase `desc`, puts the oldest first",
+				"type": "options",
+				"options": [
+					"ASC",
+					"DESC"
+				]
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"skipIsPage": true,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "domain",
+		"resourceName": "Domain",
+		"operation": "getCustomDomains",
+		"name": "Get Custom Domains",
+		"action": "Get custom domains",
+		"description": "Lists the custom domains in this workspace: click-tracking, meeting-link and white-label domains.",
+		"method": "GET",
+		"path": "/domains",
+		"fields": [
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner (admin/owner only)",
+				"type": "string"
+			}
+		],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "domain",
+		"resourceName": "Domain",
+		"operation": "searchDomains",
+		"name": "Search",
+		"action": "Search domains",
+		"description": "Checks which `.com` domains are available to buy for DFY mailboxes.",
+		"method": "GET",
+		"path": "/domains/search",
+		"fields": [
+			{
+				"name": "keyword",
+				"in": "query",
+				"required": true,
+				"description": "Domain keyword to search (e.g. 'mybrand'). Only .com is supported.",
+				"type": "string"
+			}
+		],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "signature",
+		"resourceName": "Signature",
+		"operation": "getSignatures",
+		"name": "Get Many",
+		"action": "Get many email signatures",
+		"description": "Lists saved email signatures.",
+		"method": "GET",
+		"path": "/signatures",
+		"fields": [
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner (admin/owner only)",
+				"type": "string"
+			}
+		],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "dfy",
+		"resourceName": "DFY",
+		"operation": "getDfyOrderLink",
+		"name": "Get Order Login Link",
+		"action": "Get DFY order login link",
+		"description": "Returns a sign-in link to the Mailboxes page of the SalesBlink app, where Done-For-You orders are placed.",
+		"method": "GET",
+		"path": "/dfy/order-link",
+		"fields": []
+	},
+	{
+		"resource": "dfy",
+		"resourceName": "DFY",
+		"operation": "getDfyOrders",
+		"name": "Get Orders",
+		"action": "Get DFY orders",
+		"description": "Lists the workspace's Done-For-You orders with their domains and mailboxes.",
+		"method": "GET",
+		"path": "/dfy/orders",
+		"fields": [],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "dfy",
+		"resourceName": "DFY",
+		"operation": "getDfyMailboxLink",
+		"name": "Get Add-Mailbox Login Link",
+		"action": "Get DFY add-mailbox login link",
+		"description": "Returns a sign-in link to the subscriptions tab of the Billing page, where mailboxes are added to DFY orders.",
+		"method": "GET",
+		"path": "/dfy/orders/{orderId}/mailbox-link",
+		"fields": [
+			{
+				"name": "orderId",
+				"in": "path",
+				"required": true,
+				"description": "The DFY order ID (Ignored — this endpoint returns a login link.)",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "dfy",
+		"resourceName": "DFY",
+		"operation": "getDfyMailboxCancelLink",
+		"name": "Get Mailbox Cancel Login Link",
+		"action": "Get DFY mailbox cancel login link",
+		"description": "Checks that the mailbox is active in the order, then returns a sign-in link to the subscriptions tab of the Billing page, where the user can cancel it.",
+		"method": "GET",
+		"path": "/dfy/orders/{orderId}/mailboxes/{mailboxId}/cancel-link",
+		"fields": [
+			{
+				"name": "orderId",
+				"in": "path",
+				"required": true,
+				"description": "Order `id` from `GET /dfy/orders`",
+				"type": "string"
+			},
+			{
+				"name": "mailboxId",
+				"in": "path",
+				"required": true,
+				"description": "Mailbox `mailbox_id` from `GET /dfy/orders`",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "warmupLink",
+		"resourceName": "Warmup Link",
+		"operation": "getWarmupLinks",
+		"name": "Get Many",
+		"action": "Get many warmup links",
+		"description": "Lists saved warmup links.",
+		"method": "GET",
+		"path": "/warmup-links",
+		"fields": [
+			{
+				"name": "owned_by",
+				"in": "query",
+				"required": false,
+				"description": "Filter by owner (admin/owner only)",
+				"type": "string"
+			}
+		],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "apiKey",
+		"resourceName": "API Key",
+		"operation": "getApiKeys",
+		"name": "Get Many",
+		"action": "Get many API keys",
+		"description": "Lists every API key in this workspace, with the key value masked.",
+		"method": "GET",
+		"path": "/keys",
+		"fields": [],
+		"itemsPath": "data"
+	},
+	{
+		"resource": "apiKey",
+		"resourceName": "API Key",
+		"operation": "getApiKeyCreateLink",
+		"name": "Get Management Login Link",
+		"action": "Get API key management login link",
+		"description": "Returns a sign-in link to the API keys page of the SalesBlink app, where keys are created.",
+		"method": "GET",
+		"path": "/keys/create-link",
+		"fields": []
+	},
+	{
+		"resource": "apiKey",
+		"resourceName": "API Key",
+		"operation": "deleteApiKey",
+		"name": "Delete",
+		"action": "Delete API key",
+		"description": "Deletes an API key of this workspace for good.",
+		"method": "DELETE",
+		"path": "/keys/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "apiKey",
+		"resourceName": "API Key",
+		"operation": "getApiKeyRefreshLink",
+		"name": "Get Refresh Login Link",
+		"action": "Get API key refresh login link",
+		"description": "Returns a sign-in link to the API keys page of the SalesBlink app, where a key can be refreshed.",
+		"method": "GET",
+		"path": "/keys/{id}/refresh-link",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "user",
+		"resourceName": "User",
+		"operation": "generateLoginLink",
+		"name": "Generate Login Link",
+		"action": "Generate user login link",
+		"description": "Returns a sign-in link for the API key's user that opens the SalesBlink app without a password.",
+		"method": "GET",
+		"path": "/login-link",
+		"fields": [
+			{
+				"name": "redirect_url",
+				"in": "query",
+				"required": false,
+				"description": "App path (such as `/outreach/mailboxes`) or a full URL on the app's domain to open after sign-in. A URL on another domain is replaced with `/magic`. Leave it out to open the app's default page.",
+				"type": "string"
+			},
+			{
+				"name": "expiry_minutes",
+				"in": "query",
+				"required": false,
+				"description": "How long the link stays valid, in minutes. Clamped between 1 and 30. Defaults to 5.",
+				"type": "number",
+				"default": 5
+			}
+		]
+	},
+	{
+		"resource": "analytics",
+		"resourceName": "Analytics",
+		"operation": "getAnalyticsOverall",
+		"name": "Get Overall",
+		"action": "Get overall analytics",
+		"description": "Overall stats across all sequences in the workspace.",
+		"method": "GET",
+		"path": "/analytics/overall",
+		"fields": [
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms). Default: 30 days before now",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms). Default: now",
+				"type": "number"
+			}
+		]
+	},
+	{
+		"resource": "analytics",
+		"resourceName": "Analytics",
+		"operation": "getAnalyticsDaily",
+		"name": "Get Daily",
+		"action": "Get daily analytics",
+		"description": "Overall stats for each day in the range, oldest first.",
+		"method": "GET",
+		"path": "/analytics/daily",
+		"fields": [
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms). Default: 30 days before now",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms). Default: now",
+				"type": "number"
+			},
+			{
+				"name": "timezone",
+				"in": "query",
+				"required": false,
+				"description": "IANA timezone the days are cut in. Default: `UTC`. An unknown timezone falls back to `UTC`",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "analytics",
+		"resourceName": "Analytics",
+		"operation": "getAnalyticsLeadStats",
+		"name": "Get Lead Stats",
+		"action": "Get lead-level analytics",
+		"description": "Stats per lead, one row per recipient email address, most sent first.",
+		"method": "GET",
+		"path": "/analytics/lead-stats",
+		"fields": [
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms). Default: 30 days before now",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms). Default: now",
+				"type": "number"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 500,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "analytics",
+		"resourceName": "Analytics",
+		"operation": "getAnalyticsMailboxStats",
+		"name": "Get Mailbox Stats",
+		"action": "Get mailbox analytics",
+		"description": "Stats per mailbox, most sent first.",
+		"method": "GET",
+		"path": "/analytics/mailbox-stats",
+		"fields": [
+			{
+				"name": "from",
+				"in": "query",
+				"required": false,
+				"description": "Start date timestamp (Unix ms). Default: 30 days before now",
+				"type": "number"
+			},
+			{
+				"name": "to",
+				"in": "query",
+				"required": false,
+				"description": "End date timestamp (Unix ms). Default: now",
+				"type": "number"
+			}
+		],
+		"paging": "skip",
+		"pageMax": 500,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "getBlocklist",
+		"name": "Get Many",
+		"action": "Get many blocklist entries",
+		"description": "List blocked emails and domains.",
+		"method": "GET",
+		"path": "/unsubscribe",
+		"fields": [
+			{
+				"name": "search",
+				"in": "query",
+				"required": false,
+				"description": "Search query. Matches anywhere in the email or domain, ignoring case",
+				"type": "string"
+			},
+			{
+				"name": "type",
+				"in": "query",
+				"required": false,
+				"description": "Filter by entry type — email or domain",
+				"type": "options",
+				"options": [
+					"email",
+					"domain"
+				]
+			}
+		],
+		"paging": "skip",
+		"pageMax": 100,
+		"itemsPath": "data"
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "addToBlocklist",
+		"name": "Add",
+		"action": "Add to blocklist",
+		"description": "Add emails and/or domains to the blocklist of the API key's user in the key's workspace.",
+		"method": "POST",
+		"path": "/unsubscribe",
+		"fields": [
+			{
+				"name": "emails",
+				"in": "body",
+				"required": false,
+				"description": "Array of emails or domains to block (1 to 500). A single string also works",
+				"type": "json"
+			},
+			{
+				"name": "email",
+				"in": "body",
+				"required": false,
+				"description": "A single email or domain. Used when `emails` is not sent",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "deleteAllBlocklist",
+		"name": "Delete All",
+		"action": "Delete all blocklist entries",
+		"description": "Delete every blocklist entry of the API key's user in the key's workspace.",
+		"method": "DELETE",
+		"path": "/unsubscribe",
+		"fields": [],
+		"confirm": true
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "removeFromBlocklist",
+		"name": "Remove",
+		"action": "Remove from blocklist",
+		"description": "Remove emails/domains from the blocklist of the API key's user in the key's workspace.",
+		"method": "POST",
+		"path": "/unsubscribe/remove",
+		"fields": [
+			{
+				"name": "emails",
+				"in": "body",
+				"required": false,
+				"description": "Array of emails or domains to remove (1 to 500, each up to 320 characters). A single string also works",
+				"type": "json"
+			},
+			{
+				"name": "email",
+				"in": "body",
+				"required": false,
+				"description": "A single email or domain. Used when `emails` is not sent",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "previewRemoveFromBlocklist",
+		"name": "Preview Remove",
+		"action": "Preview remove from blocklist",
+		"description": "Dry run of `POST /unsubscribe/remove`.",
+		"method": "POST",
+		"path": "/unsubscribe/remove/preview",
+		"fields": [
+			{
+				"name": "emails",
+				"in": "body",
+				"required": false,
+				"description": "Array of emails or domains to look up (1 to 500, each up to 320 characters). A single string also works",
+				"type": "json"
+			},
+			{
+				"name": "email",
+				"in": "body",
+				"required": false,
+				"description": "A single email or domain. Used when `emails` is not sent",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "checkBlocklist",
+		"name": "Check",
+		"action": "Check blocklist",
+		"description": "Check whether an address or domain has an entry on the blocklist.",
+		"method": "GET",
+		"path": "/unsubscribe/check",
+		"fields": [
+			{
+				"name": "email",
+				"in": "query",
+				"required": true,
+				"description": "Email address or domain to check",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "emailVerification",
+		"resourceName": "Email Verification",
+		"operation": "verifyEmail",
+		"name": "Verify",
+		"action": "Verify email address",
+		"description": "Check one email address: whether its domain is a disposable or free-provider domain, and whether the mailbox exists on the receiving mail server.",
+		"method": "POST",
+		"path": "/email-verify",
+		"fields": [
+			{
+				"name": "email",
+				"in": "body",
+				"required": true,
+				"description": "The address to verify",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "deleteBlocklistEntry",
+		"name": "Delete by ID",
+		"action": "Delete blocklist entry by ID",
+		"description": "Remove a blocklist entry by its ID.",
+		"method": "DELETE",
+		"path": "/unsubscribe/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The blocklist entry ID",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "blocklist",
+		"resourceName": "Blocklist",
+		"operation": "previewDeleteBlocklistEntry",
+		"name": "Preview Delete by ID",
+		"action": "Preview delete blocklist entry by ID",
+		"description": "Dry run of `DELETE /unsubscribe/{id}`.",
+		"method": "GET",
+		"path": "/unsubscribe/{id}/delete-preview",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "The blocklist entry ID",
+				"type": "string"
+			}
+		]
+	},
+	{
+		"resource": "account",
+		"resourceName": "Account",
+		"operation": "verifyAccount",
+		"name": "Verify",
+		"action": "Verify account",
+		"description": "Checks that the API key works and returns who it belongs to: the user, the workspace, the key's name and the user's permission in the workspace.",
+		"method": "GET",
+		"path": "/account/verify",
+		"fields": []
+	},
+	{
+		"resource": "user",
+		"resourceName": "User",
+		"operation": "updateUser",
+		"name": "Update",
+		"action": "Update user",
+		"description": "Updates a workspace user's name or role.",
+		"method": "PATCH",
+		"path": "/users/{id}",
+		"fields": [
+			{
+				"name": "id",
+				"in": "path",
+				"required": true,
+				"description": "User ID",
+				"type": "string"
+			},
+			{
+				"name": "name",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "string"
+			},
+			{
+				"name": "role",
+				"in": "body",
+				"required": false,
+				"description": "",
+				"type": "options",
+				"options": [
+					"client",
+					"user",
+					"admin",
+					"developer"
+				]
+			}
+		]
+	}
+]
