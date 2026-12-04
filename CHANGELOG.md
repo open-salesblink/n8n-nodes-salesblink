@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- README only: install from the n8n nodes panel (SalesBlink is now a verified community node), credentials, compatibility (tested against n8n 3.4.3) and version history. No code changes.
+
 ## 0.2.2
 
 - Current SalesBlink logo for the node icon (light and dark).
